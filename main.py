@@ -107,6 +107,8 @@ from station_layer import add_station_plots
 
 synop_stats = add_station_plots(ax)
 
+print("SYNOP:", synop_stats)
+
 
 plt.tight_layout()
 plt.show()

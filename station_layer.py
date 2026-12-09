@@ -6,255 +6,479 @@ from pathlib import Path
 from typing import Any
 
 import cartopy.crs as ccrs
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.offsetbox import AnnotationBbox, DrawingArea
-from matplotlib.patches import Circle, Wedge
+from metpy.plots import StationPlot
+from metpy.plots.wx_symbols import pressure_tendency, sky_cover
 
-from synop_decoder import load_synop_reports, latest_report_per_station
-
-ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "synop"
-STATIONS_FILE = DATA_DIR / "stations_selected.csv"
+# Используем существующий декодер SYNOP.
+from synop_decoder import latest_report_per_station, load_synop_reports
 
 LOGGER = logging.getLogger(__name__)
 
+ROOT = Path(__file__).resolve().parent
+DATA_DIR = ROOT / "synop"
 
-def _load_station_catalog(path: Path) -> dict[str, dict[str, Any]]:
-    stations: dict[str, dict[str, Any]] = {}
+STATIONS_FILE = DATA_DIR / "stations.csv"
 
-    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+# Координаты станций передаются в географических координатах.
+DATA_CRS = ccrs.PlateCarree()
+
+# --------------------------------------------------
+# Оформление пуансонов
+# --------------------------------------------------
+
+FONT_SIZE = 8
+SPACING = 10
+
+PLOT_COLOR = "#171717"
+
+BARB_LENGTH = 5.5
+BARB_LINEWIDTH = 0.65
+
+# --------------------------------------------------
+# Вспомогательные функции
+# --------------------------------------------------
+
+
+def _number(value: Any) -> float | None:
+    if value is None:
+        return None
+
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+
+    return result if np.isfinite(result) else None
+
+
+def _load_station_coordinates() -> dict[str, tuple[float, float]]:
+    """Загружает координаты WMO-станций из OSCAR CSV."""
+
+    if not STATIONS_FILE.exists():
+        raise FileNotFoundError(STATIONS_FILE)
+
+    result: dict[str, tuple[float, float]] = {}
+
+    with STATIONS_FILE.open(
+        "r",
+        encoding="utf-8-sig",
+        newline="",
+    ) as stream:
         reader = csv.DictReader(stream)
+
         required = {"wmo_id", "latitude", "longitude"}
         missing = required - set(reader.fieldnames or [])
+
         if missing:
-            raise ValueError(
-                f"{path}: отсутствуют обязательные колонки: {sorted(missing)}"
-            )
+            raise ValueError(f"В stations.csv отсутствуют колонки: {sorted(missing)}")
 
         for row in reader:
-            wmo_id = (row.get("wmo_id") or "").strip()
-            if not wmo_id:
+            wmo = (row.get("wmo_id") or "").strip()
+
+            if len(wmo) != 5 or not wmo.isdigit():
                 continue
 
-            try:
-                latitude = float(row["latitude"])
-                longitude = float(row["longitude"])
-            except (TypeError, ValueError):
-                LOGGER.warning("WMO %s: нет корректных координат", wmo_id)
+            lat = _number(row.get("latitude"))
+            lon = _number(row.get("longitude"))
+
+            if lat is None or lon is None:
                 continue
 
-            if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
-                LOGGER.warning(
-                    "WMO %s: координаты вне допустимого диапазона (%s, %s)",
-                    wmo_id, latitude, longitude
-                )
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
                 continue
 
-            stations[wmo_id] = {
-                "name": row.get("name", ""),
-                "latitude": latitude,
-                "longitude": longitude,
-            }
+            result[wmo] = (lon, lat)
 
-    return stations
+    return result
 
 
-def _pressure_code(pressure_hpa: float | None) -> str | None:
-    """Traditional three-digit station-plot code for sea-level pressure."""
-    if pressure_hpa is None:
+def _pressure_code(value: Any) -> float:
+    """
+    Преобразует давление в стандартный трёхзначный код.
+
+    Например:
+        1013.2 -> 132
+        998.7  -> 987
+        1000.0 -> 000
+    """
+
+    pressure = _number(value)
+
+    if pressure is None:
+        return np.nan
+
+    return int(round(pressure * 10)) % 1000
+
+
+def _temperature(value: Any) -> float:
+    """Температура с округлением до целого градуса."""
+
+    number = _number(value)
+
+    if number is None:
+        return np.nan
+
+    return round(number)
+
+
+def _masked(values: list[float]) -> np.ma.MaskedArray:
+    """Маскирует отсутствующие значения."""
+
+    array = np.asarray(values, dtype=float)
+
+    return np.ma.masked_invalid(array)
+
+
+def _wind_components(
+    direction: Any,
+    speed: Any,
+) -> tuple[float, float] | None:
+    """
+    Преобразует метеорологическое направление и скорость
+    в компоненты U/V.
+
+    Вход:
+        direction — направление, откуда дует ветер, градусы.
+        speed — скорость, узлы.
+
+    Выход:
+        U — восточная составляющая, узлы.
+        V — северная составляющая, узлы.
+    """
+
+    direction = _number(direction)
+    speed = _number(speed)
+
+    if direction is None or speed is None:
         return None
-    return f"{int(round(pressure_hpa * 10)) % 1000:03d}"
+
+    if not (0 <= direction <= 360) or speed < 0:
+        return None
+
+    angle = np.deg2rad(direction)
+
+    u = -speed * np.sin(angle)
+    v = -speed * np.cos(angle)
+
+    return float(u), float(v)
 
 
-def _add_cloud_symbol(
-    ax: plt.Axes,
-    longitude: float,
-    latitude: float,
-    cloud_cover: int | None,
-) -> None:
-    """Draw a station circle with an octa-based cloud-cover fill."""
-    size = 14
-    center = size / 2
-    radius = 5.3
-
-    drawing = DrawingArea(size, size, 0, 0)
-    drawing.add_artist(
-        Circle(
-            (center, center),
-            radius,
-            facecolor="white",
-            edgecolor="black",
-            linewidth=0.8,
-        )
-    )
-
-    if cloud_cover is not None:
-        cloud_cover = max(0, min(9, cloud_cover))
-        if cloud_cover == 9:
-            drawing.add_artist(
-                Circle((center, center), radius, facecolor="black", edgecolor="none")
-            )
-        elif cloud_cover > 0:
-            drawing.add_artist(
-                Wedge(
-                    (center, center),
-                    radius,
-                    90,
-                    90 - 360 * cloud_cover / 8,
-                    facecolor="black",
-                    edgecolor="none",
-                )
-            )
-            drawing.add_artist(
-                Circle(
-                    (center, center),
-                    radius,
-                    facecolor="none",
-                    edgecolor="black",
-                    linewidth=0.8,
-                )
-            )
-
-    transform = ccrs.PlateCarree()._as_mpl_transform(ax)
-    artist = AnnotationBbox(
-        drawing,
-        (longitude, latitude),
-        xycoords=transform,
-        frameon=False,
-        pad=0,
-        box_alignment=(0.5, 0.5),
-        zorder=20,
-    )
-    ax.add_artist(artist)
+# --------------------------------------------------
+# Основная функция
+# --------------------------------------------------
 
 
-def _add_station_text(
-    ax: plt.Axes,
-    longitude: float,
-    latitude: float,
-    report: dict[str, Any],
-) -> None:
-    transform = ccrs.PlateCarree()._as_mpl_transform(ax)
-
-    labels = (
-        (report.get("temperature"), (-8, 5), "right", "bottom"),
-        (report.get("dew_point"), (-8, -5), "right", "top"),
-        (_pressure_code(report.get("sea_level_pressure")), (8, 5), "left", "bottom"),
-    )
-
-    for value, offset, horizontal, vertical in labels:
-        if value is None:
-            continue
-        text = f"{value:.0f}" if isinstance(value, (int, float)) else str(value)
-        ax.annotate(
-            text,
-            xy=(longitude, latitude),
-            xycoords=transform,
-            xytext=offset,
-            textcoords="offset points",
-            ha=horizontal,
-            va=vertical,
-            fontsize=6.8,
-            color="black",
-            clip_on=True,
-            zorder=21,
-        )
-
-    tendency = report.get("pressure_tendency")
-    change = report.get("pressure_change")
-    if tendency is not None and change is not None:
-        amount = int(round(abs(change) * 10))
-        text = f"{tendency}/{amount:02d}"
-        ax.annotate(
-            text,
-            xy=(longitude, latitude),
-            xycoords=transform,
-            xytext=(8, -5),
-            textcoords="offset points",
-            ha="left",
-            va="top",
-            fontsize=6.2,
-            color="black",
-            clip_on=True,
-            zorder=21,
-        )
-
-
-def add_station_plots(
-    ax: plt.Axes,
-    *,
-    stations_file: Path = STATIONS_FILE,
-    report_files: tuple[Path, ...] | None = None,
-) -> dict[str, int]:
+def add_station_plots(ax) -> dict[str, int]:
     """
-    Add classical SYNOP station plots to an existing Cartopy GeoAxes.
+    Добавляет SYNOP-пуансоны на существующую Cartopy-карту.
 
-    Existing map layers and GRIB/isobar fields are not modified.
+    Использует:
+        stations.csv       — координаты OSCAR;
+        synop_decoder.py   — декодирование SYNOP;
+        MetPy StationPlot  — отрисовка станционных моделей.
+
+    Возвращает статистику.
     """
-    stations = _load_station_catalog(stations_file)
-    reports, decode_stats = load_synop_reports(report_files)
-    latest = latest_report_per_station(reports)
-
-    wind_lon: list[float] = []
-    wind_lat: list[float] = []
-    wind_u: list[float] = []
-    wind_v: list[float] = []
-
-    plotted = 0
-    reports_without_station = 0
-
-    for wmo_id, report in latest.items():
-        station = stations.get(wmo_id)
-        if station is None:
-            reports_without_station += 1
-            continue
-
-        lon = station["longitude"]
-        lat = station["latitude"]
-
-        _add_cloud_symbol(ax, lon, lat, report.get("cloud_cover"))
-        _add_station_text(ax, lon, lat, report)
-
-        direction = report.get("wind_direction")
-        speed_kt = report.get("wind_speed_kt")
-        if direction is not None and speed_kt is not None and speed_kt > 0:
-            # SYNOP direction is the direction FROM which wind blows.
-            # u/v are meteorological flow components (towards east/north).
-            import math
-
-            angle = math.radians(direction)
-            wind_u.append(-speed_kt * math.sin(angle))
-            wind_v.append(-speed_kt * math.cos(angle))
-            wind_lon.append(lon)
-            wind_lat.append(lat)
-
-        plotted += 1
-
-    if wind_lon:
-        ax.barbs(
-            np.asarray(wind_lon, dtype=float),
-            np.asarray(wind_lat, dtype=float),
-            np.asarray(wind_u, dtype=float),
-            np.asarray(wind_v, dtype=float),
-            transform=ccrs.PlateCarree(),
-            length=5,
-            linewidth=0.65,
-            color="black",
-            pivot="tip",
-            barb_increments={"half": 5, "full": 10, "flag": 50},
-            zorder=19,
-        )
 
     stats = {
-        **decode_stats,
-        "catalog_stations": len(stations),
-        "stations_with_reports": len(latest),
-        "plotted_stations": plotted,
-        "reports_without_catalog_station": reports_without_station,
-        "wind_barbs": len(wind_lon),
+        "catalog_stations": 0,
+        "decoded_reports": 0,
+        "latest_reports": 0,
+        "matched_stations": 0,
+        "plotted_stations": 0,
+        "missing_coordinates": 0,
+        "missing_wind": 0,
     }
 
-    LOGGER.info("SYNOP station layer: %s", stats)
-    print("SYNOP station layer:", stats)
+    # --------------------------------------------------
+    # 1. Каталог станций
+    # --------------------------------------------------
+
+    coordinates = _load_station_coordinates()
+
+    stats["catalog_stations"] = len(coordinates)
+
+    # --------------------------------------------------
+    # 2. Загрузка SYNOP
+    # --------------------------------------------------
+
+    reports, decode_stats = load_synop_reports()
+
+    stats["decoded_reports"] = decode_stats["decoded"]
+
+    latest = latest_report_per_station(reports)
+
+    stats["latest_reports"] = len(latest)
+
+    # --------------------------------------------------
+    # 3. Сопоставление WMO и координат
+    # --------------------------------------------------
+
+    stations = []
+
+    for wmo, report in latest.items():
+        position = coordinates.get(wmo)
+
+        if position is None:
+            stats["missing_coordinates"] += 1
+            continue
+
+        lon, lat = position
+
+        # Ограничиваем область карты.
+        if not (-45 <= lon <= 60 and 40 <= lat <= 85):
+            continue
+
+        stations.append(
+            {
+                **report,
+                "longitude": lon,
+                "latitude": lat,
+            }
+        )
+
+    stats["matched_stations"] = len(stations)
+
+    if not stations:
+        LOGGER.warning("Нет станций для отображения")
+        return stats
+
+    # --------------------------------------------------
+    # 4. Подготовка координат
+    # --------------------------------------------------
+
+    longitude = np.array(
+        [s["longitude"] for s in stations],
+        dtype=float,
+    )
+
+    latitude = np.array(
+        [s["latitude"] for s in stations],
+        dtype=float,
+    )
+
+    # --------------------------------------------------
+    # 5. Создание MetPy StationPlot
+    # --------------------------------------------------
+
+    plot = StationPlot(
+        ax,
+        longitude,
+        latitude,
+        transform=DATA_CRS,
+        fontsize=FONT_SIZE,
+        spacing=SPACING,
+        color=PLOT_COLOR,
+        zorder=20,
+        clip_on=True,
+    )
+
+    # --------------------------------------------------
+    # 6. Температура
+    # --------------------------------------------------
+
+    temperature = _masked([_temperature(s.get("temperature")) for s in stations])
+
+    plot.plot_parameter(
+        "NW",
+        temperature,
+        formatter=lambda value: f"{value:.0f}",
+        fontsize=FONT_SIZE,
+        color="#b71c1c",
+        fontweight="medium",
+    )
+
+    # --------------------------------------------------
+    # 7. Точка росы
+    # --------------------------------------------------
+
+    dewpoint = _masked([_temperature(s.get("dew_point")) for s in stations])
+
+    plot.plot_parameter(
+        "SW",
+        dewpoint,
+        formatter=lambda value: f"{value:.0f}",
+        fontsize=FONT_SIZE,
+        color="#1565c0",
+        fontweight="medium",
+    )
+
+    # --------------------------------------------------
+    # 8. Давление на уровне моря
+    # --------------------------------------------------
+
+    pressure = _masked([_pressure_code(s.get("sea_level_pressure")) for s in stations])
+
+    plot.plot_parameter(
+        "NE",
+        pressure,
+        formatter=lambda value: f"{value:03.0f}",
+        fontsize=FONT_SIZE,
+        color=PLOT_COLOR,
+    )
+
+    # --------------------------------------------------
+    # 9. Барическая тенденция
+    # --------------------------------------------------
+
+    tendency_indices = [
+        i
+        for i, s in enumerate(stations)
+        if (
+            _number(s.get("pressure_tendency")) is not None
+            and 0 <= _number(s.get("pressure_tendency")) <= 8
+        )
+    ]
+
+    if tendency_indices:
+        idx = np.asarray(tendency_indices)
+
+        tendency_plot = StationPlot(
+            ax,
+            longitude[idx],
+            latitude[idx],
+            transform=DATA_CRS,
+            fontsize=FONT_SIZE,
+            spacing=SPACING,
+            color=PLOT_COLOR,
+            zorder=21,
+            clip_on=True,
+        )
+
+        tendency_codes = np.array(
+            [int(stations[i]["pressure_tendency"]) for i in tendency_indices]
+        )
+
+        tendency_plot.plot_symbol(
+            "SE",
+            tendency_codes,
+            pressure_tendency,
+            fontsize=FONT_SIZE,
+            color=PLOT_COLOR,
+        )
+
+        changes = _masked(
+            [
+                _number(stations[i].get("pressure_change"))
+                if _number(stations[i].get("pressure_change")) is not None
+                else np.nan
+                for i in tendency_indices
+            ]
+        )
+
+        tendency_plot.plot_parameter(
+            "S",
+            changes,
+            formatter=lambda value: f"{value:.1f}",
+            fontsize=FONT_SIZE - 1,
+            color=PLOT_COLOR,
+        )
+
+    # --------------------------------------------------
+    # 10. Облачность
+    # --------------------------------------------------
+
+    cloud_indices = [
+        i
+        for i, s in enumerate(stations)
+        if (s.get("cloud_cover") is not None and 0 <= s["cloud_cover"] <= 8)
+    ]
+
+    if cloud_indices:
+        idx = np.asarray(cloud_indices)
+
+        cloud_plot = StationPlot(
+            ax,
+            longitude[idx],
+            latitude[idx],
+            transform=DATA_CRS,
+            fontsize=FONT_SIZE,
+            spacing=SPACING,
+            color=PLOT_COLOR,
+            zorder=22,
+            clip_on=True,
+        )
+
+        cloud_codes = np.array([int(stations[i]["cloud_cover"]) for i in cloud_indices])
+
+        cloud_plot.plot_symbol(
+            "C",
+            cloud_codes,
+            sky_cover,
+            fontsize=FONT_SIZE + 1,
+            color=PLOT_COLOR,
+        )
+
+    # --------------------------------------------------
+    # 11. Ветер — метеорологические барбы
+    # --------------------------------------------------
+
+    wind_indices = []
+    wind_u = []
+    wind_v = []
+
+    for i, station in enumerate(stations):
+        components = _wind_components(
+            station.get("wind_direction"),
+            station.get("wind_speed_kt"),
+        )
+
+        if components is None:
+            stats["missing_wind"] += 1
+            continue
+
+        u, v = components
+
+        wind_indices.append(i)
+        wind_u.append(u)
+        wind_v.append(v)
+
+    if wind_indices:
+        idx = np.asarray(wind_indices)
+
+        wind_plot = StationPlot(
+            ax,
+            longitude[idx],
+            latitude[idx],
+            transform=DATA_CRS,
+            fontsize=FONT_SIZE,
+            spacing=SPACING,
+            color=PLOT_COLOR,
+            zorder=23,
+            clip_on=True,
+        )
+
+        wind_plot.plot_barb(
+            np.asarray(wind_u),
+            np.asarray(wind_v),
+            length=BARB_LENGTH,
+            linewidth=BARB_LINEWIDTH,
+            pivot="middle",
+            barb_increments={
+                "half": 5,
+                "full": 10,
+                "flag": 50,
+            },
+        )
+
+    # --------------------------------------------------
+    # 12. Статистика
+    # --------------------------------------------------
+
+    stats["plotted_stations"] = len(stations)
+
+    LOGGER.info(
+        "SYNOP: каталог=%s, декодировано=%s, последние=%s, "
+        "с координатами=%s, отображено=%s, без координат=%s, "
+        "без ветра=%s",
+        stats["catalog_stations"],
+        stats["decoded_reports"],
+        stats["latest_reports"],
+        stats["matched_stations"],
+        stats["plotted_stations"],
+        stats["missing_coordinates"],
+        stats["missing_wind"],
+    )
+
     return stats
