@@ -24,8 +24,8 @@ CATALOG_CSV = DATA_DIR / "stations.csv"
 UNMATCHED_CSV = DATA_DIR / "stations_unmatched.csv"
 
 SYNOP_FILES = [
+    ROOT / "synop" / "synop_26.csv",
     ROOT / "synop" / "synop_27.csv",
-    ROOT / "synop" / "synop_20.csv",
 ]
 
 API_URL = "https://oscar.wmo.int/surface/rest/api/search/station"
