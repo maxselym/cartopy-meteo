@@ -14,8 +14,9 @@ LAT_MIN, LAT_MAX = 40.0, 85.0
 LON_MIN, LON_MAX = -45.0, 60.0
 
 # One station per occupied 10° latitude x 15° longitude cell.
-LAT_STEP = 10.0
-LON_STEP = 15.0
+LAT_STEP = 5.0
+LON_STEP = 10.0
+STATIONS_PER_CELL = 2
 
 
 def normalize_wmo(value: str) -> str:
@@ -92,12 +93,15 @@ def select_stations() -> list[dict[str, str]]:
         by_cell.setdefault(key, []).append(row)
 
     selected_rows = []
+
     for key in sorted(by_cell, key=lambda x: (float(x[0]), float(x[1]))):
-        group = by_cell[key]
-        winner = min(group, key=lambda r: r["_distance"])
-        winner["grid_candidates"] = str(len(group))
-        winner.pop("_distance", None)
-        selected_rows.append(winner)
+        group = sorted(by_cell[key], key=lambda r: r["_distance"])
+
+        for rank, station in enumerate(group[:STATIONS_PER_CELL], start=1):
+            station["grid_candidates"] = str(len(group))
+            station["grid_rank"] = str(rank)
+            station.pop("_distance", None)
+            selected_rows.append(station)
 
     if not selected_rows:
         raise RuntimeError("После фильтрации не осталось станций для выборки")
@@ -121,15 +125,15 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(selected)
 
-    print(f"Кандидатов после фильтрации: operational + Land (fixed)")
+    print("Кандидатов после фильтрации: operational + Land (fixed)")
     print(f"Выбрано станций: {len(selected)}")
     print(f"Сетка: {LAT_STEP:g}° широты x {LON_STEP:g}° долготы")
     print(f"Файл: {OUTPUT_FILE}")
     for row in selected:
         print(
-            f'{row["wmo_id"]}  {row.get("name", ""):<30} '
-            f'{row["latitude"]}, {row["longitude"]} '
-            f'cell=({row["grid_lat_min"]}, {row["grid_lon_min"]})'
+            f"{row['wmo_id']}  {row.get('name', ''):<30} "
+            f"{row['latitude']}, {row['longitude']} "
+            f"cell=({row['grid_lat_min']}, {row['grid_lon_min']})"
         )
 
 

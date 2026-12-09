@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv
 import logging
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -11,9 +11,7 @@ from pymetdecoder import synop as synop_module
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "synop"
-REPORT_FILES = (
-    DATA_DIR / "synop_selected.csv",
-)
+REPORT_FILES = (DATA_DIR / "synop_selected.csv",)
 
 LOGGER = logging.getLogger(__name__)
 _DECODER = synop_module.SYNOP()
@@ -52,7 +50,7 @@ def _wind_speed_to_knots(speed: float | None, unit: str | None) -> float | None:
     normalized = (unit or "").strip().upper()
     if normalized in {"KT", "KTS", "KNOT", "KNOTS"}:
         return speed
-    if normalized in {"M/S", "M S-1", "M.S-1", "M/S"}:
+    if normalized in {"M/S", "M S-1", "M.S-1"}:
         return speed * 1.943844492
     LOGGER.warning("Неизвестная единица скорости ветра %r; скорость пропущена", unit)
     return None
@@ -89,7 +87,7 @@ def decode_synop_row(row: dict[str, str]) -> dict[str, Any]:
         int(row["ANO"]),
         int(row["MES"]),
         int(row["DIA"]),
-        tzinfo=timezone.utc,
+        tzinfo=UTC,
     )
 
     message_day = _int_or_none(_value(decoded, "obs_time", "day"))
@@ -122,12 +120,15 @@ def decode_synop_row(row: dict[str, str]) -> dict[str, Any]:
         microsecond=0,
     )
 
-    wind_direction = _float_or_none(
-        _value(decoded, "surface_wind", "direction")
-    )
+    wind_direction = _float_or_none(_value(decoded, "surface_wind", "direction"))
     wind_speed_raw = _float_or_none(_value(decoded, "surface_wind", "speed"))
     wind_unit = None
-    wind_speed_obj = decoded.get("surface_wind", {}).get("speed")
+    surface_wind = decoded.get("surface_wind") or {}
+
+    wind_speed_obj = (
+        surface_wind.get("speed") if isinstance(surface_wind, dict) else None
+    )
+
     if isinstance(wind_speed_obj, dict):
         wind_unit = wind_speed_obj.get("unit")
 
@@ -212,6 +213,9 @@ def latest_report_per_station(
     for report in reports:
         wmo_id = report["wmo_id"]
         previous = latest.get(wmo_id)
-        if previous is None or report["observation_time"] > previous["observation_time"]:
+        if (
+            previous is None
+            or report["observation_time"] > previous["observation_time"]
+        ):
             latest[wmo_id] = report
     return latest
