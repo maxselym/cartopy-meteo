@@ -103,6 +103,10 @@ add_isobars(
     interval=5,
 )
 
+from station_layer import add_station_plots
+
+synop_stats = add_station_plots(ax)
+
 
 plt.tight_layout()
 plt.show()
