@@ -3,7 +3,9 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
-GRIB_FILE = Path(__file__).resolve().parent / "data" / "gfs.t12z.pgrb2.0p25.f000"
+from config import GFS_FILE
+
+GRIB_FILE = GFS_FILE
 
 
 def read_group(path, filters, variables):
@@ -35,15 +37,16 @@ def read_group(path, filters, variables):
 
 def load_gfs_fields(path=GRIB_FILE):
     """Загружает поля для приземной синоптической карты."""
-
     path = Path(path)
 
     if not path.is_file():
-        raise FileNotFoundError(f"GRIB2 не найден: {path}")
+        raise FileNotFoundError(
+            f"GRIB2 не найден: {path}\n"
+            "Сначала выполните: uv run python download_gfs.py"
+        )
 
     fields = {}
 
-    # Давление на уровне моря
     data, meta = read_group(
         path,
         {"typeOfLevel": "meanSea", "shortName": "prmsl"},
@@ -51,7 +54,6 @@ def load_gfs_fields(path=GRIB_FILE):
     )
     fields.update(data)
 
-    # Температура, точка росы и влажность на 2 м
     data, _ = read_group(
         path,
         {"typeOfLevel": "heightAboveGround", "level": 2},
@@ -59,7 +61,6 @@ def load_gfs_fields(path=GRIB_FILE):
     )
     fields.update(data)
 
-    # Ветер на 10 м
     data, _ = read_group(
         path,
         {"typeOfLevel": "heightAboveGround", "level": 10},
@@ -67,7 +68,6 @@ def load_gfs_fields(path=GRIB_FILE):
     )
     fields.update(data)
 
-    # Видимость и порывы ветра
     data, _ = read_group(
         path,
         {"typeOfLevel": "surface"},
@@ -75,19 +75,11 @@ def load_gfs_fields(path=GRIB_FILE):
     )
     fields.update(data)
 
-    # Преобразование единиц
     fields["mslp_hpa"] = fields["prmsl"] / 100.0
-
     fields["t2m_c"] = fields["t2m"] - 273.15
     fields["d2m_c"] = fields["d2m"] - 273.15
-
     fields["visibility_km"] = fields["vis"] / 1000.0
-
-    # Скорость ветра на 10 м
-    fields["wind_speed"] = np.hypot(
-        fields["u10"],
-        fields["v10"],
-    )
+    fields["wind_speed"] = np.hypot(fields["u10"], fields["v10"])
 
     return {
         "fields": fields,
@@ -101,7 +93,7 @@ def load_gfs_fields(path=GRIB_FILE):
 
 if __name__ == "__main__":
     result = load_gfs_fields()
-
+    print("Файл:", GRIB_FILE)
     print("Срок данных:", result["valid_time"])
     print("Шаг прогноза:", result["step"])
 

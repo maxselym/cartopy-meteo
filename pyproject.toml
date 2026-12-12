@@ -1,0 +1,31 @@
+
+[project]
+name = "cartopy-meteo"
+version = "0.1.0"
+description = "Synoptic meteorological mapping with Cartopy and MetPy"
+requires-python = ">=3.12"
+dependencies = [
+    # Numerical computing
+    "numpy",
+    "scipy",
+    "pandas",
+    # Visualization
+    "matplotlib==3.10.9",
+    "pillow",
+    # Meteorological data
+    "xarray",
+    "netcdf4",
+    "dask",
+    "metpy",
+    # GRIB / GRIB2
+    "cfgrib",
+    "eccodes",
+    # Geographic data
+    "cartopy",
+    "pyproj",
+    "shapely",
+    "geopandas",
+    "pymetdecoder>=0.2.2",
+]
+
+[tool.uv]

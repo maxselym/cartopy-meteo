@@ -5,21 +5,22 @@ import csv
 import io
 import logging
 import time
-from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "synop"
-STATIONS_FILE = DATA_DIR / "stations_selected.csv"
-OUTPUT_FILE = DATA_DIR / "synop_selected.csv"
-FAILED_FILE = DATA_DIR / "synop_failed_stations.csv"
+from config import (
+    OGIMET_OVERLOAD_WAIT,
+    OGIMET_TIMEOUT,
+    SYNOP_BEGIN,
+    SYNOP_DELAY,
+    SYNOP_END,
+    SYNOP_FAILED_FILE,
+    SYNOP_OUTPUT_FILE,
+    SYNOP_STATIONS_FILE,
+)
 
 URL = "http://www.ogimet.com/cgi-bin/getsynop"
-TIMEOUT_SECONDS = 25
-DELAY_BETWEEN_STATIONS = 3.0
-OVERLOAD_WAIT_SECONDS = 120.0
 MAX_ATTEMPTS = 2
 
 HEADERS = {
@@ -44,13 +45,13 @@ LOGGER = logging.getLogger("ogimet_fetcher")
 
 
 def load_station_ids() -> list[str]:
-    if not STATIONS_FILE.exists():
+    if not SYNOP_STATIONS_FILE.exists():
         raise FileNotFoundError(
-            f"Нет {STATIONS_FILE}. Сначала запустите select_synop_stations.py"
+            f"Нет {SYNOP_STATIONS_FILE}. Сначала подготовьте список выбранных станций."
         )
 
     result = []
-    with STATIONS_FILE.open("r", encoding="utf-8-sig", newline="") as stream:
+    with SYNOP_STATIONS_FILE.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if "wmo_id" not in (reader.fieldnames or []):
             raise ValueError("В stations_selected.csv нет колонки wmo_id")
@@ -59,7 +60,6 @@ def load_station_ids() -> list[str]:
             if wmo.isdigit():
                 result.append(wmo.zfill(5))
 
-    # preserve order and remove duplicates
     return list(dict.fromkeys(result))
 
 
@@ -71,9 +71,7 @@ def _canonical_header(header: list[str]) -> dict[str, int] | None:
             if value in aliases:
                 mapping[canonical] = index
                 break
-    if set(mapping) == set(OUTPUT_FIELDS):
-        return mapping
-    return None
+    return mapping if set(mapping) == set(OUTPUT_FIELDS) else None
 
 
 def parse_ogimet_csv(text: str, requested_wmo: str) -> list[dict[str, str]]:
@@ -92,24 +90,16 @@ def parse_ogimet_csv(text: str, requested_wmo: str) -> list[dict[str, str]]:
     data_rows = parsed[1:] if header_map else parsed
 
     if header_map is None:
-        # getsynop documented record layout:
-        # station, year, month, day, hour, minute, raw SYNOP report
         header_map = {name: index for index, name in enumerate(OUTPUT_FIELDS)}
 
     reports = []
     for fields in data_rows:
         if len(fields) < 7:
             continue
-        row = {
-            name: fields[index].strip()
-            for name, index in header_map.items()
-        }
+        row = {name: fields[index].strip() for name, index in header_map.items()}
         wmo = row["WMO_ID"].zfill(5)
         if wmo != requested_wmo:
-            LOGGER.warning(
-                "Запросили WMO %s, получили %s; чужая запись пропущена",
-                requested_wmo, wmo
-            )
+            LOGGER.warning("Запросили WMO %s, получили %s; запись пропущена", requested_wmo, wmo)
             continue
         row["WMO_ID"] = wmo
         reports.append(row)
@@ -117,11 +107,11 @@ def parse_ogimet_csv(text: str, requested_wmo: str) -> list[dict[str, str]]:
     return reports
 
 
-def fetch_one_station(wmo: str, begin: str, end: str) -> list[dict[str, str]]:
+def fetch_one_station(wmo: str) -> list[dict[str, str]]:
     params = {
-        "block": wmo,  # Full five-digit WMO index: exact station prefix.
-        "begin": begin,
-        "end": end,
+        "block": wmo,
+        "begin": SYNOP_BEGIN,
+        "end": SYNOP_END,
         "header": "yes",
     }
     url = f"{URL}?{urlencode(params)}"
@@ -130,15 +120,15 @@ def fetch_one_station(wmo: str, begin: str, end: str) -> list[dict[str, str]]:
     for attempt in range(1, MAX_ATTEMPTS + 1):
         request = Request(url, headers=HEADERS)
         try:
-            with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+            with urlopen(request, timeout=OGIMET_TIMEOUT) as response:
                 body = response.read().decode("utf-8", errors="replace")
             return parse_ogimet_csv(body, wmo)
 
         except HTTPError as exc:
             last_error = exc
             if exc.code == 501 and attempt < MAX_ATTEMPTS:
-                LOGGER.warning("OGIMET 501 для %s; пауза %.0f сек.", wmo, OVERLOAD_WAIT_SECONDS)
-                time.sleep(OVERLOAD_WAIT_SECONDS)
+                LOGGER.warning("OGIMET 501 для %s; пауза %s сек.", wmo, OGIMET_OVERLOAD_WAIT)
+                time.sleep(OGIMET_OVERLOAD_WAIT)
                 continue
             if exc.code in (429, 500, 502, 503, 504) and attempt < MAX_ATTEMPTS:
                 time.sleep(15 * attempt)
@@ -148,8 +138,7 @@ def fetch_one_station(wmo: str, begin: str, end: str) -> list[dict[str, str]]:
         except (URLError, TimeoutError, OSError, RuntimeError) as exc:
             last_error = exc
             if isinstance(exc, RuntimeError) and "501" in str(exc) and attempt < MAX_ATTEMPTS:
-                LOGGER.warning("OGIMET 501 в теле ответа для %s; пауза %.0f сек.", wmo, OVERLOAD_WAIT_SECONDS)
-                time.sleep(OVERLOAD_WAIT_SECONDS)
+                time.sleep(OGIMET_OVERLOAD_WAIT)
                 continue
             if attempt < MAX_ATTEMPTS:
                 time.sleep(10 * attempt)
@@ -161,27 +150,32 @@ def fetch_one_station(wmo: str, begin: str, end: str) -> list[dict[str, str]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Последовательная загрузка SYNOP для разреженного списка станций OGIMET."
+        description="Последовательная загрузка SYNOP за период из .env."
     )
-    parser.add_argument("--begin", required=True, help="UTC YYYYMMDDHHmm")
-    parser.add_argument("--end", required=True, help="UTC YYYYMMDDHHmm")
-    parser.add_argument("--delay", type=float, default=DELAY_BETWEEN_STATIONS)
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=SYNOP_DELAY,
+        help="Пауза между запросами в секундах (по умолчанию SYNOP_DELAY из .env)",
+    )
     args = parser.parse_args()
-
-    if len(args.begin) != 12 or len(args.end) != 12 or not args.begin.isdigit() or not args.end.isdigit():
-        parser.error("--begin и --end должны иметь формат YYYYMMDDHHmm")
 
     stations = load_station_ids()
     if not stations:
         raise RuntimeError("Список станций пуст")
 
+    SYNOP_OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SYNOP_FAILED_FILE.parent.mkdir(parents=True, exist_ok=True)
+
     all_reports: dict[tuple[str, str, str, str, str, str], dict[str, str]] = {}
     failed = []
+
+    LOGGER.info("Период SYNOP UTC: %s — %s", SYNOP_BEGIN, SYNOP_END)
 
     for index, wmo in enumerate(stations, start=1):
         LOGGER.info("[%s/%s] OGIMET WMO %s", index, len(stations), wmo)
         try:
-            rows = fetch_one_station(wmo, args.begin, args.end)
+            rows = fetch_one_station(wmo)
             for row in rows:
                 key = (
                     row["WMO_ID"], row["ANO"], row["MES"], row["DIA"],
@@ -193,17 +187,16 @@ def main() -> None:
             LOGGER.error("%s", exc)
             failed.append({"WMO_ID": wmo, "ERROR": str(exc)})
 
-        # Sequential requests only; no parallel load on OGIMET.
         if index < len(stations):
             time.sleep(max(0.0, args.delay))
 
-        # Save progress after each station so interruption does not lose results.
-        with OUTPUT_FILE.open("w", encoding="utf-8-sig", newline="") as stream:
+        # Сохраняем прогресс после каждой станции.
+        with SYNOP_OUTPUT_FILE.open("w", encoding="utf-8-sig", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=OUTPUT_FIELDS)
             writer.writeheader()
             writer.writerows(all_reports.values())
 
-        with FAILED_FILE.open("w", encoding="utf-8-sig", newline="") as stream:
+        with SYNOP_FAILED_FILE.open("w", encoding="utf-8-sig", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=["WMO_ID", "ERROR"])
             writer.writeheader()
             writer.writerows(failed)
@@ -212,8 +205,8 @@ def main() -> None:
         "Завершено: станций %s, сообщений %s, ошибок %s",
         len(stations), len(all_reports), len(failed)
     )
-    LOGGER.info("Результат: %s", OUTPUT_FILE)
-    LOGGER.info("Ошибки: %s", FAILED_FILE)
+    LOGGER.info("Результат: %s", SYNOP_OUTPUT_FILE)
+    LOGGER.info("Ошибки: %s", SYNOP_FAILED_FILE)
 
 
 if __name__ == "__main__":

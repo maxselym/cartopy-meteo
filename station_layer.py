@@ -325,10 +325,7 @@ def add_station_plots(ax) -> dict[str, int]:
     tendency_indices = [
         i
         for i, s in enumerate(stations)
-        if (
-            _number(s.get("pressure_tendency")) is not None
-            and 0 <= _number(s.get("pressure_tendency")) <= 8
-        )
+        if (val := _number(s.get("pressure_tendency"))) is not None and 0 <= val <= 8
     ]
 
     if tendency_indices:
@@ -360,8 +357,8 @@ def add_station_plots(ax) -> dict[str, int]:
 
         changes = _masked(
             [
-                _number(stations[i].get("pressure_change"))
-                if _number(stations[i].get("pressure_change")) is not None
+                val
+                if (val := _number(stations[i].get("pressure_change"))) is not None
                 else np.nan
                 for i in tendency_indices
             ]
@@ -435,7 +432,7 @@ def add_station_plots(ax) -> dict[str, int]:
         wind_v.append(v)
 
     if wind_indices:
-        idx = np.asarray(wind_indices)
+        idx = np.asarray(wind_indices, dtype=np.intp)
 
         wind_plot = StationPlot(
             ax,
@@ -454,7 +451,7 @@ def add_station_plots(ax) -> dict[str, int]:
             np.asarray(wind_v),
             length=BARB_LENGTH,
             linewidth=BARB_LINEWIDTH,
-            pivot="middle",
+            pivot="tip",
             barb_increments={
                 "half": 5,
                 "full": 10,

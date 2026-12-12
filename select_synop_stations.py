@@ -14,9 +14,9 @@ LAT_MIN, LAT_MAX = 40.0, 85.0
 LON_MIN, LON_MAX = -45.0, 60.0
 
 # One station per occupied 10° latitude x 15° longitude cell.
-LAT_STEP = 5.0
-LON_STEP = 10.0
-STATIONS_PER_CELL = 2
+LAT_STEP = 2.0
+LON_STEP = 4.0
+STATIONS_PER_CELL = 1
 
 
 def normalize_wmo(value: str) -> str:
