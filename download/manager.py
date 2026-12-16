@@ -39,6 +39,7 @@ from config import (  # noqa: E402
     SYNOP_FAILED_FILE,
     SYNOP_OUTPUT_FILE,
     SYNOP_STATIONS_FILE,
+    SYNOP_BLOCKS,
 )
 
 try:
@@ -76,10 +77,8 @@ class MeteoDataManager:
     OGIMET_MAX_ATTEMPTS = 2
     WMO_WIGOS_PATTERN = re.compile(r"^0-20000-0-(\d{5})$")
 
-    SYNOP_FILES = (
-        ROOT / "synop" / "synop_27.csv",
-        ROOT / "synop" / "synop_20.csv",
-    )
+    SYNOP_FILES = tuple(ROOT / "synop" / f"synop_{block}.csv" for block in SYNOP_BLOCKS)
+    SYNOP_ARCHIVE_FIELDS = ["WMO_ID", "HORA", "PARTE"]
     RAW_OSCAR_FILE = ROOT / "synop" / "oscar_stations_raw.json"
     STATION_CATALOG_FILE = ROOT / "synop" / "stations.csv"
     UNMATCHED_STATIONS_FILE = ROOT / "synop" / "stations_unmatched.csv"
@@ -320,6 +319,83 @@ class MeteoDataManager:
                 return match.group(1)
         return ""
 
+    def download_synop_block_archives(self) -> None:
+        """Скачивает обзорные SYNOP по WMO-блокам для обогащения каталога OSCAR."""
+        headers = {
+            "User-Agent": "Mozilla/5.0 (compatible; CartopyMeteo/1.0)",
+            "Accept": "text/plain,text/csv,*/*",
+        }
+
+        for index, block in enumerate(SYNOP_BLOCKS):
+            output_file = ROOT / "synop" / f"synop_{block}.csv"
+            params = {
+                "block": block,
+                "begin": SYNOP_BEGIN,
+                "end": SYNOP_END,
+                "header": "yes",
+            }
+            url = f"{self.OGIMET_URL}?{urlencode(params)}"
+            last_error = None
+
+            for attempt in range(1, self.OGIMET_MAX_ATTEMPTS + 1):
+                try:
+                    request = Request(url, headers=headers)
+                    with urlopen(request, timeout=OGIMET_TIMEOUT) as response:
+                        body = response.read().decode("utf-8-sig", errors="replace")
+
+                    if "Status: 501" in body or "Sorry, you are overstressing" in body:
+                        raise RuntimeError("OGIMET перегружен (501)")
+
+                    reports = []
+                    for fields in csv.reader(io.StringIO(body)):
+                        if len(fields) < 7:
+                            continue
+                        wmo = fields[0].strip()
+                        if not re.fullmatch(r"\\d{5}", wmo) or not wmo.startswith(block):
+                            continue
+
+                        year, month, day, hour, minute = (
+                            item.strip() for item in fields[1:6]
+                        )
+                        if not all(item.isdigit() for item in (year, month, day, hour, minute)):
+                            continue
+                        timestamp = (
+                            f"{year.zfill(4)}{month.zfill(2)}{day.zfill(2)}"
+                            f"{hour.zfill(2)}{minute.zfill(2)}"
+                        )
+                        reports.append({
+                            "WMO_ID": wmo,
+                            "HORA": timestamp,
+                            "PARTE": fields[6].strip(),
+                        })
+
+                    # Сохраняем даже пустой результат с заголовком: это отличает
+                    # успешно выполненный запрос без сообщений от отсутствующего файла.
+                    self._write_csv(output_file, self.SYNOP_ARCHIVE_FIELDS, reports)
+                    LOGGER.info(
+                        "OGIMET блок %s: сообщений %d, станций %d; файл: %s",
+                        block, len(reports),
+                        len({row["WMO_ID"] for row in reports}), output_file,
+                    )
+                    break
+
+                except (HTTPError, URLError, TimeoutError, OSError, RuntimeError) as exc:
+                    last_error = exc
+                    LOGGER.warning(
+                        "OGIMET блок %s, попытка %d/%d: %s",
+                        block, attempt, self.OGIMET_MAX_ATTEMPTS, exc,
+                    )
+                    if attempt < self.OGIMET_MAX_ATTEMPTS:
+                        wait = OGIMET_OVERLOAD_WAIT if "501" in str(exc) else 15 * attempt
+                        time.sleep(wait)
+            else:
+                raise RuntimeError(
+                    f"Не удалось получить SYNOP архив для WMO-блока {block}: {last_error}"
+                ) from last_error
+
+            if index < len(SYNOP_BLOCKS) - 1:
+                time.sleep(self.synop_delay)
+
     def _load_previous_synop_ids(self) -> set[str]:
         result = set()
         for path in self.SYNOP_FILES:
@@ -335,6 +411,8 @@ class MeteoDataManager:
         return result
 
     def build_station_catalog(self) -> None:
+        # Сначала обновляем SYNOP-архивы: именно они определяют synop_seen.
+        self.download_synop_block_archives()
         stations = self.fetch_oscar_stations()
         self.RAW_OSCAR_FILE.write_text(
             json.dumps(stations, ensure_ascii=False, indent=2), encoding="utf-8"
