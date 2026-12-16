@@ -68,3 +68,4 @@ data/
 build/
 dist/
 *.egg-info/
+synop/synop_selected.csv
