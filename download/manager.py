@@ -351,7 +351,7 @@ class MeteoDataManager:
                         if len(fields) < 7:
                             continue
                         wmo = fields[0].strip()
-                        if not re.fullmatch(r"\\d{5}", wmo) or not wmo.startswith(block):
+                        if not re.fullmatch(r"\d{5}", wmo) or not wmo.startswith(block):
                             continue
 
                         year, month, day, hour, minute = (
