@@ -3358,6 +3358,7 @@
 ,0-233-1-41061,Ahja,Estonia,58.2094444444,27.1125,29.65,Lake/River (fixed),,Operational,171858,no
 ,0-233-1-41163,Alajõe,Estonia,59.0308333333,27.3930555556,32.19,Lake/River (fixed),,Operational,171917,no
 ,0-233-1-41080,Arbavere,Estonia,59.44,25.9636111111,68.2,Lake/River (fixed),,Operational,171919,no
+,0-233-1-41106,Ardi,Estonia,59.2335,24.6865,41,Land (fixed),,Operational,177929,no
 ,0-233-1-41183,Audru,Estonia,58.4233333333,24.3188888889,0.99,Lake/River (fixed),,Operational,171918,no
 ,0-233-1-86101,Dirhami,Estonia,59.2113888889,23.5008333333,2,Land (fixed),,Operational,172332,no
 ,0-233-1-41159,Elu,Estonia,58.5130555556,22.6975,7.82,Lake/River (fixed),,Operational,171916,no
@@ -3383,12 +3384,14 @@
 ,0-233-1-41905,Kulgu sadam,Estonia,59.3436111111,28.1725,23.18,Lake/River (fixed),,Operational,171929,no
 ,0-233-1-41203,Kuningaküla,Estonia,59.1244444444,27.8038888889,24.68,Lake/River (fixed),,Operational,171931,no
 ,0-233-1-41063,Kääpa,Estonia,58.7005555556,26.8488888889,37.84,Lake/River (fixed),,Operational,171932,no
+,0-233-1-88805,Kõrgessaare,Estonia,58.9932,22.4648,2.5,Land (fixed),,Operational,177947,no
 26124,0-20000-0-26124,LAANE-NIGULA,Estonia,58.9511,23.8155,23.86,Land (fixed),,Operational,4437,no
 ,0-233-1-41197,Laadi,Estonia,58.2675,24.6466666667,4.16,Lake/River (fixed),,Operational,171933,no
 ,0-20008-0-LAH,Lahemaa,Estonia,59.5,25.8999996185,32,Land (fixed),,Operational,831,no
 ,0-233-1-86087,Loksa,Estonia,59.5836111111,25.6988888889,3,Land (fixed),,Operational,172336,no
 ,0-233-1-41154,Luguse,Estonia,58.8102777778,22.7125,0.7,Lake/River (fixed),,Operational,171934,no
 ,0-233-1-41074,Lüganuse,Estonia,59.3838888889,27.0391666667,32.22,Lake/River (fixed),,Operational,171935,no
+,0-233-1-41903,Maardu,Estonia,59.451508,24.99684,35,Land (fixed),,Operational,177992,no
 ,0-233-1-41920,Mehikoorma,Estonia,58.2377777778,27.4747222222,28.17,Lake/River (fixed),,Operational,171936,no
 ,0-233-1-41925,Mustvee,Estonia,58.8469444444,26.9525,28.19,Lake/River (fixed),,Operational,171937,no
 ,0-233-1-86120,Mõntu,Estonia,57.9494444444,22.1241666667,3,Land (fixed),,Operational,172334,no
@@ -3420,6 +3423,7 @@
 ,0-233-1-41019,Räpina,Estonia,58.0955555556,27.4544444444,30.77,Lake/River (fixed),,Operational,171953,no
 26218,0-20000-0-26218,SORVE,Estonia,57.9136,22.0579,2.7,Land (fixed),,Operational,4449,no
 ,0-233-1-41202,Separa,Estonia,58.9661111111,27.0366666667,30.19,Lake/River (fixed),,Operational,171952,no
+,0-233-1-41150,Surju,Estonia,58.236286,24.705081,9,Land (fixed),,Operational,177991,no
 ,0-233-1-41077,Sämi,Estonia,59.3730555556,26.5827777778,48.21,Lake/River (fixed),,Operational,171955,no
 ,0-233-1-41125,Särevere,Estonia,58.7888888889,25.4211111111,50.42,Lake/River (fixed),,Operational,171957,no
 ,0-20008-0-SRV,Sõrve,Estonia,57.9166679382,22.0599994659,2,Land (fixed),,Closed,474,no
@@ -3435,6 +3439,7 @@
 ,0-233-1-41025,Tartu,Estonia,58.38,26.7261111111,29.77,Lake/River (fixed),,Operational,171956,no
 ,0-20008-0-TRV,Tartu-Tõravere,Estonia,58.2700004578,26.4699993134,70,Land (fixed),,Operational,354,no
 ,0-233-1-41199,Tarvastu,Estonia,58.2286111111,25.8844444444,42.16,Lake/River (fixed),,Operational,171960,no
+,0-233-1-86097,Tilgu,Estonia,59.4558,24.4882,1.5,Land (fixed),,Operational,177945,no
 ,0-233-1-41193,Toila-Oru,Estonia,59.4230555556,27.53,2.34,Lake/River (fixed),,Operational,171959,no
 ,0-233-1-41133,Tori,Estonia,58.7994444444,25.4763888889,51.74,Lake/River (fixed),,Operational,171962,no
 ,0-233-1-41066,Tudulinna,Estonia,59.0361111111,27.0888888889,34.59,Lake/River (fixed),,Operational,171961,no
@@ -3458,7 +3463,7 @@
 ,0-233-1-41128,Vodja,Estonia,58.9388888889,25.6444444444,66.21,Lake/River (fixed),,Operational,171971,no
 02924,0-20000-0-02924,AHTARI MYLLYMAKI,Finland,62.554614086,24.142386135,161,Land (fixed),,Operational,1694,no
 02787,0-20000-0-02787,ALAJARVI MOKSY,Finland,63.08898,24.26084,171,Land (fixed),,Operational,1612,no
-02727,0-20000-0-02727,ASIKKALA PULKKILANHARJU,Finland,61.26521038,25.52020595,79,Land (fixed),,Operational,1567,no
+02727,0-20000-0-02727,ASIKKALA PULKKILANHARJU,Finland,61.26521038,25.52020595,79,Land (fixed),,Closed,1567,no
 ,0-246-0-101305,Alavus Sulkavankylä,Finland,62.44881,23.55334,124,Land (fixed),,Operational,145887,no
 02801,0-20000-0-02801,ENONTEKIO KILPISJARVI,Finland,69.039049376,20.813788281,482,Land (fixed),,Operational,1625,no
 02726,0-20000-0-02726,ENONTEKIO NAKKALA,Finland,68.60301122,23.57594982,375,Land (fixed),,Operational,1566,no
@@ -3487,9 +3492,9 @@
 02829,0-20000-0-02829,HYVINKAA HYVINKAANKYLA,Finland,60.59588889,24.80297222,86,Land (fixed),,Operational,1646,no
 ,0-20008-0-HLO,Hailuoto,Finland,65,24.6833324432,4,Land (fixed),,Operational,842,no
 ,0-246-0-101589,Heinävesi Palokki,Finland,62.57053,28.59248,103,Land (fixed),,Operational,145900,no
-,0-246-0-101009,Helsinki Malmi airfield,Finland,60.25299,25.04549,15,Land (fixed),,Operational,155997,no
+,0-246-0-101009,Helsinki Malmi airfield,Finland,60.25299,25.04549,15,Land (fixed),,Closed,155997,no
 ,0-246-0-103943,Helsinki Vuosaari Käärmeniementie,Finland,60.21934,25.172675,9,Land (fixed),,Operational,156000,no
-,0-246-0-151028,Helsinki Vuosaari harbour,Finland,60.20867,25.1959,2,Land (fixed),,Operational,155995,no
+,0-246-0-151028,Helsinki Vuosaari harbour,Finland,60.20867,25.1959,2,Land (fixed),,Closed,155995,no
 ,0-20008-0-HTJ,Hietajärvi,Finland,63.1666679382,30.7166671753,173,Land (fixed),,Operational,843,no
 ,0-246-0-101075,Huittinen Sallila,Finland,61.02353,22.69863,73,Land (fixed),,Operational,145870,no
 ,0-20008-0-SMR,Hyytiälä,Finland,61.84738441,24.2947798,181,Land (fixed),,Operational,926,no
@@ -3531,7 +3536,7 @@
 ,0-246-0-103786,Järvenpää Sorto,Finland,60.49825,25.067549,66,Land (fixed),,Operational,156005,no
 02828,0-20000-0-02828,KAARINA YLTOINEN,Finland,60.38690331,22.55182579,6,Land (fixed),,Operational,1645,no
 02897,0-246-0-101725,KAJAANI AIRPORT,Finland,64.28290388,27.67113692,132.7,Land (fixed),,Operational,1683,no
-02883,0-20000-0-02883,KAJAANI PETAISENNISKA,Finland,64.21677511,27.75193658,160,Land (fixed),,Operational,1679,no
+02883,0-20000-0-02883,KAJAANI PETAISENNISKA,Finland,64.21677511,27.75193658,160,Land (fixed),,Closed,1679,no
 02907,0-20000-0-02907,KALAJOKI ULKOKALLA,Finland,64.33073,23.44627,3,Land (fixed),,Operational,1686,no
 02753,0-20000-0-02753,KANKAANPAA NIINISALO AIRFIELD,Finland,61.83864204,22.46367818,123,Land (fixed),,Operational,1587,no
 02942,0-20000-0-02942,KANKAANPAA NIINISALO PUOLVOIM,Finland,61.83725,22.46708333,120,Land (fixed),,Closed,1704,no
@@ -3682,13 +3687,13 @@
 02881,0-20000-0-02881,RANUA AIRFIELD,Finland,65.977172,26.367571,161,Land (fixed),,Operational,1677,no
 02761,0-20000-0-02761,RAUMA KYLMAPIHLAJA,Finland,61.14475,21.30273,4,Land (fixed),,Operational,1595,no
 02789,0-20000-0-02789,RAUTAVAARA YLA-LUOSTA,Finland,63.37806,28.66166,164,Land (fixed),,Operational,1614,no
-02845,0-20000-0-02845,ROVANIEMI AIRPORT,Finland,66.56235953,25.83814371,189,Land (fixed),,Operational,1655,no
+02845,0-20000-0-02845,ROVANIEMI AIRPORT,Finland,66.56235953,25.83814371,189,Land (fixed),,Closed,1655,no
 02813,0-20000-0-02813,ROVANIEMI APUKKA,Finland,66.57944444,26.01094444,106,Land (fixed),,Operational,1632,no
 02847,0-20000-0-02847,ROVANIEMI RAUTATIEASEMA,Finland,66.49832,25.7088,85,Land (fixed),,Operational,1656,no
 ,0-246-0-105427,Rauma Pyynpää,Finland,61.136575,21.515178,15,Land (fixed),,Operational,156011,no
 ,0-246-0-101599,Rautavaara Ala-Luosta,Finland,63.27192,28.47033,111,Land (fixed),,Operational,145901,no
 ,0-246-0-101753,Ristijärvi Mustavaara,Finland,64.47667,28.61739,275,Land (fixed),,Operational,145917,no
-,0-246-0-137190,Rovaniemi airport AWOS,Finland,66.572759,25.848477,187,Land (fixed),,Operational,155999,no
+,0-246-0-137190,Rovaniemi airport,Finland,66.572759,25.848477,187,Land (fixed),,Operational,155999,no
 ,0-246-0-101248,Ruokolahti Kotaniemi,Finland,61.36751,28.67649,97,Land (fixed),,Operational,145876,no
 ,0-246-0-101450,Ränäkkylä kirkonkylä,Finland,62.31142,29.62954,97,Land (fixed),,Operational,145890,no
 02817,0-20000-0-02817,SAARISELKA KAUNISPAA,Finland,68.43394286,27.44409641,437,Land (fixed),,Silent,1636,no
@@ -6480,7 +6485,7 @@
 34858,0-20000-0-34858,DIVNOE,Russian Federation,45.9166666667,43.35,85.91,Land (fixed),,Operational,5369,no
 26268,0-20000-0-26268,DNO,Russian Federation,57.8166666667,29.95,63,Land (fixed),,Operational,4461,no
 34785,0-20000-0-34785,DOSANG,Russian Federation,46.9166666667,47.9333333333,-19.2,Land (fixed),,Operational,5363,no
-27415,0-20000-0-27415,DUBNA,Russian Federation,56.74,37.25,118,Land (fixed),,Operational,4602,yes
+27415,0-20000-0-27415,DUBNA,Russian Federation,56.74,37.25,118,Land (fixed),,Operational,4602,no
 22762,0-20000-0-22762,DVINSKIJ BEREZNIK,Russian Federation,62.8283333333,42.7919444444,29.7,Land (fixed),,Operational,4175,no
 37009,0-20000-0-37009,DZHUBGA,Russian Federation,44.3333333333,38.7166666667,19.98,Land (fixed),,Operational,5486,no
 ,0-20008-0-DAK,Danki,Russian Federation,54.9000015259,37.7999992371,140,Land (fixed),,Operational,138,no
@@ -6558,7 +6563,7 @@
 27346,0-20000-0-27346,KINESMA,Russian Federation,57.4166666667,42.1833333333,125,Land (fixed),,Operational,4595,no
 26059,0-20000-0-26059,KINGISEPP,Russian Federation,59.3666666667,28.6,17,Land (fixed),,Operational,4426,no
 26080,0-20000-0-26080,KIRISHI,Russian Federation,59.45,32.0333333333,25,Land (fixed),,Operational,4432,no
-27198,0-20000-0-27198,KIROV (27198-0),Russian Federation,58.59,49.4097222222,127,Land (fixed),,Operational,4577,yes
+27198,0-20000-0-27198,KIROV (27198-0),Russian Federation,58.59,49.4097222222,127,Land (fixed),,Operational,4577,no
 27199,0-20000-0-27199,KIROV (27199-0),Russian Federation,58.5666666667,49.5666666667,156.54,Land (fixed),,Operational,4578,yes
 27957,0-20000-0-27957,KIRSANOV,Russian Federation,52.6666666667,42.7166666667,168.92,Land (fixed),,Operational,4671,yes
 37163,0-20000-0-37163,KIZLJAR,Russian Federation,43.8333333333,46.7166666667,-5.82,Land (fixed),,Operational,5504,no
@@ -6936,14 +6941,45 @@
 ,0-688-1-42720,KUČEVO,Serbia,44.4807,21.6509,147.22,Lake/River (fixed),,Operational,177955,no
 ,0-688-1-42610,KUŠTILJ,Serbia,45.03276,21.38061,81.7,Lake/River (fixed),,Operational,177961,no
 ,0-20008-0-KAM,Kamenicki-Vis,Serbia,43.4000015259,21.9500007629,813,Land (fixed),,Operational,580,no
+,0-688-1-47665,LESKOVAC,Serbia,42.99298,21.94506,224.18,Lake/River (fixed),,Operational,177996,no
 13389,0-20000-0-13389,LESKOVAC,Serbia,42.9833333333,21.95,230,Land (fixed),,Operational,3379,no
+,0-688-1-45892,LEŠNICA,Serbia,44.63266,19.27391,103.47,Lake/River (fixed),,Operational,177997,no
+,0-688-1-47090,LJUBIČEVSKI MOST,Serbia,44.5853,21.1322,73.42,Lake/River (fixed),,Operational,177995,no
 13262,0-20000-0-13262,LOZNICA,Serbia,44.55,19.2333333333,121,Land (fixed),,Operational,3357,no
+,0-688-1-47820,MAGOVO,Serbia,43.24605,21.0542,523.15,Lake/River (fixed),,Operational,177998,no
+,0-688-1-47035,MAJUR,Serbia,43.944,21.228,123.29,Lake/River (fixed),,Operational,177999,no
+,0-688-1-47063,MANASTIR MANASIJA,Serbia,44.0973,21.462,193.08,Lake/River (fixed),,Operational,178001,no
+,0-688-1-42480,MARKOVIĆEVO,Serbia,45.32597,21.03075,76.9,Lake/River (fixed),,Operational,178000,no
+,0-688-1-47825,MERĆEZ,Serbia,43.23348,21.05512,518.35,Lake/River (fixed),,Operational,178098,no
+,0-688-1-47120,MILOČAJ,Serbia,43.77588,20.62733,194.38,Lake/River (fixed),,Operational,178099,no
+,0-688-1-47285,MLANČA,Serbia,43.49071,20.40808,625,Lake/River (fixed),,Operational,178095,no
+,0-688-1-47590,MOJSINJE,Serbia,43.63149,21.48631,136.28,Lake/River (fixed),,Operational,178097,no
+,0-688-1-99302,MOROVIĆ,Serbia,45.00746,19.21698,74.35,Lake/River (fixed),,Operational,178096,no
+,0-688-1-47911,MRTVINE,Serbia,42.99754,22.77222,452.86,Lake/River (fixed),,Operational,178100,no
 13295,0-20000-0-13295,NEGOTIN,Serbia,44.23923,22.53651,43,Land (fixed),,Operational,3367,no
+,0-688-1-47990,NIŠ,Serbia,43.32588,21.90119,187.88,Lake/River (fixed),,Operational,178104,no
 13388,0-20000-0-13388,NIŠ,Serbia,43.32639,21.8975,203,Land (fixed),,Operational,3378,no
+,0-688-1-44030,NOVI BEČEJ,Serbia,45.58541,20.13504,71.87,Lake/River (fixed),,Operational,178102,no
+,0-688-1-44036,NOVI BEČEJ BRANA D.V.,Serbia,45.57588,20.11899,71,Lake/River (fixed),,Operational,178105,no
+,0-688-1-44035,NOVI BEČEJ BRANA G.V.,Serbia,45.57637,20.12031,71,Lake/River (fixed),,Operational,178103,no
+,0-688-1-99301,NOVI BEČEJ USTAVA,Serbia,45.58472,20.13567,71.87,Lake/River (fixed),,Operational,178101,no
+,0-688-1-44010,NOVI KNEŽEVAC,Serbia,46.04884,20.08856,73.57,Lake/River (fixed),,Operational,178106,no
+,0-688-1-47265,NOVI PAZAR,Serbia,43.1515,20.52525,481.56,Lake/River (fixed),,Operational,178108,no
+,0-688-1-42035,NOVI SAD,Serbia,45.25509,19.85522,71.73,Lake/River (fixed),,Operational,178107,no
 13168,0-20000-0-13168,NOVI SAD RIMSKI SANCEVI,Serbia,45.3333333333,19.85,86,Land (fixed),,Operational,3352,no
+,0-688-1-45922,OBRENOVAC,Serbia,44.64173,20.2089,69.83,Lake/River (fixed),,Operational,178116,no
 13067,0-20000-0-13067,PALIC,Serbia,46.1,19.7666666667,102,Land (fixed),,Operational,3350,no
+,0-688-1-42450,PANČEVO,Serbia,44.85387,20.63689,67.33,Lake/River (fixed),,Operational,178117,no
+,0-688-1-42050,PANČEVO,Serbia,44.85283,20.63663,67.33,Lake/River (fixed),,Operational,178118,no
+,0-688-1-47025,PARAĆIN,Serbia,43.8609,21.4164,128.34,Lake/River (fixed),,Operational,178119,no
 13473,0-20000-0-13473,PEC,Serbia,42.6666666667,20.3,498,Land (fixed),,Operational,3389,no
+,0-688-1-47850,PEPELJEVAC,Serbia,43.14744,21.30636,329.9,Lake/River (fixed),,Operational,178122,no
+,0-688-1-47740,PEČENJEVCE,Serbia,43.10273,21.92522,205.82,Lake/River (fixed),,Operational,178120,no
+,0-688-1-47920,PIROT,Serbia,43.15937,22.5885,364.27,Lake/River (fixed),,Operational,178121,no
 13370,0-20000-0-13370,POZEGA UZICKA,Serbia,43.8333333333,20.0333333333,310,Land (fixed),,Operational,3372,no
+,0-688-1-47495,POŽEGA,Serbia,43.84266,20.02857,305.76,Lake/River (fixed),,Operational,178123,no
+,0-688-1-42095,PRAHOVO,Serbia,44.2914,22.6117,29.02,Lake/River (fixed),,Operational,178124,no
+,0-688-1-47220,PRELEZ,Serbia,42.903996,20.76319,542.61,Lake/River (fixed),,Operational,178125,no
 13481,0-20000-0-13481,PRISTINA,Serbia,42.65,21.15,573,Land (fixed),,Operational,3391,no
 13477,0-20000-0-13477,PRIZREN,Serbia,42.2166666667,20.7333333333,402,Land (fixed),,Operational,3390,no
 ,,RADAR Bajsa,Serbia,45.7861111111,19.6011111111,105,Land (fixed),,Operational,31702,no
@@ -7004,6 +7040,8 @@
 11927,0-20000-0-11927,LUČENEC-BOĽKOVCE,Slovakia,48.339365,19.733876,214,Land (fixed),,Operational,3230,no
 11801,0-20000-0-11801,MALACKY,Slovakia,48.395556,17.118889,206,Land (fixed),,Operational,3217,no
 11812,0-20000-0-11812,MALÝ JAVORNÍK,Slovakia,48.255743,17.152589,581,Land (fixed),,Operational,32442,no
+,0-703-1-43060,MEDZILABORCE - BOROV,Slovakia,49.301648,21.884013,349,Land (fixed),,Operational,178051,no
+,0-703-1-44057,MICHALOVCE,Slovakia,48.732222,21.886111,110,Land (fixed),,Operational,178092,no
 11978,0-20000-0-11978,MILHOSTOV,Slovakia,48.663056,21.721944,103,Land (fixed),,Operational,3240,no
 11856,0-20000-0-11856,MOCHOVCE,Slovakia,48.288889,18.455,260,Land (fixed),,Operational,3223,no
 ,0-703-1-18050,MODRA-PIESOK,Slovakia,48.372778,17.273889,533,Land (fixed),,Operational,173922,no
@@ -7032,11 +7070,14 @@
 ,0-703-1-53220,RATKOVÁ,Slovakia,48.5925,20.091667,312,Land (fixed),,Operational,177357,no
 ,0-703-1-53080,REVÚCA,Slovakia,48.692943,20.115013,337,Land (fixed),,Operational,177615,no
 ,0-703-1-54200,RIMAVSKÁ SOBOTA,Slovakia,48.373611,20.008611,215,Land (fixed),,Operational,177358,no
+,0-703-1-48030,ROZTOKY,Slovakia,49.369428,21.492196,410,Land (fixed),,Operational,178041,no
 ,0-703-1-52140,ROŽŇAVA,Slovakia,48.652227,20.535501,311,Land (fixed),,Operational,177411,no
 ,0-703-1-21420,RUŽOMBEROK/ŠTIAVNIČKA,Slovakia,49.071728,19.34087,507,Land (fixed),,Operational,174382,no
 ,0-703-1-15140,SENICA,Slovakia,48.68915,17.403094,231,Land (fixed),,Operational,173810,no
+,0-703-1-55180,SILICA,Slovakia,48.554924,20.522989,526,Land (fixed),,Operational,178040,no
 ,0-703-1-12120,SKALNATÉ PLESO,Slovakia,49.189444,20.234167,1778,Land (fixed),,Operational,176543,no
 11903,0-20000-0-11903,SLIAC,Slovakia,48.639006,19.139493,313,Land (fixed),,Operational,3227,no
+,0-703-1-51060,SOMOTOR,Slovakia,48.390741,21.806333,98,Land (fixed),,Operational,178054,no
 ,0-703-1-56200,SPIŠSKÉ VLACHY,Slovakia,48.944197,20.80201,381,Land (fixed),,Operational,177487,no
 ,0-703-1-12090,STARÁ LESNÁ,Slovakia,49.15139,20.289443,808,Land (fixed),,Operational,177616,no
 ,0-20008-0-STL,Stara Lesna,Slovakia,49.1528015137,20.2910995483,808,Land (fixed),,Operational,867,no
@@ -8903,29 +8944,30 @@
 39502,0-20000-0-39502,RADAR Vologda,Russian Federation,59.2666666667,39.9166666667,158,Land (fixed),,Operational,31643,no
 ,,"RADAR Zelenokumsk, MRL-5",Russian Federation,44.4336111111,43.9030555556,142,Land (fixed),,Operational,32231,no
 ,0-22000-100-1301610,1301610_100-1301610,(inapplicable),53.416,-10.121,0,Sea (mobile),,Closed,61913,no
-,0-22000-0-1801778,1801778,(inapplicable),51.481,-9.306,0,Sea (mobile),,Silent,154096,no
-,0-22000-0-1801943,1801943,(inapplicable),45.641,-30.008,0,Sea (mobile),,Operational,175196,no
-,0-22000-0-1801946,1801946,(inapplicable),49.416,-5.886,0,Sea (mobile),,Operational,174821,no
+,0-22000-0-1801778,1801778,(inapplicable),51.407,-9.051,0,Sea (mobile),,Silent,154096,no
+,0-22000-0-1801943,1801943,(inapplicable),45.5,-27.486,0,Sea (mobile),,Operational,175196,no
+,0-22000-0-1801944,1801944,(inapplicable),42.971,-43.951,0,Sea (mobile),,Operational,175197,no
+,0-22000-0-1801946,1801946,(inapplicable),50.098,-5.375,0,Sea (mobile),,Operational,174821,no
 ,0-22000-0-1902621,1902621,(inapplicable),61.313,-14.707,0,Underwater (mobile),,Operational,172245,no
 ,0-22000-0-1902766,1902766,(inapplicable),55.567,15.907,0,Underwater (mobile),,Silent,173069,no
 ,0-22000-100-2601561,2601561_100-2601561,(inapplicable),62.137,-19.769,0,Sea (mobile),,Closed,64917,no
 ,0-22000-0-2802076,2802076,(inapplicable),62.52,-41.106,0,Sea (mobile),,Closed,169505,no
 ,0-22000-0-2802242,2802242,(inapplicable),47.295,-12.036,0,Sea (mobile),,Operational,175200,no
-,0-22000-0-2802243,2802243,(inapplicable),46.2,-27.948,0,Sea (mobile),,Operational,175198,no
+,0-22000-0-2802243,2802243,(inapplicable),41.317,-22.702,0,Sea (mobile),,Operational,175198,no
 ,0-22000-0-2802244,2802244,(inapplicable),63.386,7.798,0,Sea (mobile),,Closed,175202,no
-,0-22000-0-2802245,2802245,(inapplicable),47.625,-41.13,0,Sea (mobile),,Operational,175195,no
+,0-22000-0-2802245,2802245,(inapplicable),52.178,-19.12,0,Sea (mobile),,Operational,175195,no
 ,0-22000-0-2802246,2802246,(inapplicable),50.645,-36.045,0,Sea (mobile),,Operational,175205,no
 ,0-22000-0-2802247,2802247,(inapplicable),64.956,-4.502,0,Sea (mobile),,Operational,175591,no
 ,0-22000-0-2904026,2904026,(inapplicable),64.924,23.327,0,Underwater (mobile),,Operational,169090,no
 ,0-22000-0-3801676,3801676,(inapplicable),79.124,15.616,0,Sea (mobile),,Operational,155755,no
-,0-22000-0-3801834,3801834,(inapplicable),55.161,-14.529,0,Sea (mobile),,Operational,175207,no
+,0-22000-0-3801834,3801834,(inapplicable),55.22,-14.253,0,Sea (mobile),,Operational,175207,no
 ,0-22000-0-3801835,3801835,(inapplicable),41.803,-32.928,0,Sea (mobile),,Operational,175208,no
 ,0-22000-0-3801837,3801837,(inapplicable),67.874,-18.573,0,Sea (mobile),,Operational,175857,no
 ,0-22000-0-3801838,3801838,(inapplicable),46.618,-27.282,0,Sea (mobile),,Operational,174816,no
-,0-22000-0-3801839,3801839,(inapplicable),48.397,-12.034,0,Sea (mobile),,Operational,174817,no
+,0-22000-0-3801839,3801839,(inapplicable),48.554,-12.042,0,Sea (mobile),,Operational,174817,no
 ,0-22000-0-3801840,3801840,(inapplicable),48.937,-16.964,0,Sea (mobile),,Operational,174818,no
-,0-22000-0-3801841,3801841,(inapplicable),53.642,-21.888,0,Sea (mobile),,Operational,175206,no
-,0-22000-0-3801842,3801842,(inapplicable),62.999,-3.303,0,Sea (mobile),,Operational,175584,no
+,0-22000-0-3801841,3801841,(inapplicable),53.372,-22.185,0,Sea (mobile),,Operational,175206,no
+,0-22000-0-3801842,3801842,(inapplicable),70.72,16.3,0,Sea (mobile),,Operational,175584,no
 ,0-22000-0-3901852,3901852,(inapplicable),43.471,34.783,0,Underwater (mobile),,Silent,59944,no
 ,0-22000-0-3901854,3901854,(inapplicable),41.657,39.65,0,Underwater (mobile),,Silent,59943,no
 ,0-22000-0-3901855,3901855,(inapplicable),44.275,32.492,0,Underwater (mobile),,Silent,59942,no
@@ -9018,7 +9060,7 @@
 ,0-22000-100-4401577,4401577_100-4401577,(inapplicable),22.312,-72.74,0,Sea (mobile),,Closed,61749,no
 ,0-22000-100-4401580,4401580_100-4401580,(inapplicable),28.049,-14.333,0,Sea (mobile),,Closed,61264,no
 ,0-22000-100-4401581,4401581_100-4401581,(inapplicable),35.231,-61.368,0,Sea (mobile),,Closed,61263,no
-,0-22000-100-4401582,4401582_100-4401582,(inapplicable),29.037,-22.066,0,Sea (mobile),,Silent,61266,no
+,0-22000-100-4401582,4401582_100-4401582,(inapplicable),28.999,-22.078,0,Sea (mobile),,Silent,61266,no
 ,0-22000-0-4401587,4401587,(inapplicable),72.914,9.887,0,Sea (mobile),,Silent,148418,no
 ,0-22000-0-4401588,4401588,(inapplicable),70.206,17.094,0,Sea (mobile),,Closed,148308,no
 ,0-22000-0-4401589,4401589,(inapplicable),54.684,6.752,0,Sea (mobile),,Closed,160014,no
@@ -9067,7 +9109,7 @@
 ,0-22000-100-5301764,5301764_100-5301764,(inapplicable),53.319,-29.168,0,Sea (mobile),,Closed,71808,no
 ,0-22000-100-5301765,5301765_100-5301765,(inapplicable),63.421,7.825,0,Sea (mobile),,Closed,71807,no
 ,0-22000-0-5802050,5802050,(inapplicable),53.121,-9.785,0,Sea (mobile),,Closed,154641,no
-,0-22000-0-5802070,5802070,(inapplicable),78.986,53.464,0,Sea (mobile),,Silent,154090,no
+,0-22000-0-5802070,5802070,(inapplicable),78.886,53.838,0,Sea (mobile),,Silent,154090,no
 ,0-22000-0-5802071,5802071,(inapplicable),69.713,-18.709,0,Sea (mobile),,Closed,148602,no
 ,0-22000-0-5802253,5802253,(inapplicable),42.504,-20.616,0,Sea (mobile),,Operational,175203,no
 ,0-22000-0-5802254,5802254,(inapplicable),57.58,-31.129,0,Sea (mobile),,Operational,175586,no
@@ -9140,18 +9182,18 @@
 ,0-22000-100-6203718,6203718_100-6203718,(inapplicable),70.673,54.535,0,Sea (mobile),,Closed,71806,no
 ,0-22000-100-6203719,6203719_100-6203719,(inapplicable),72.121,30.286,0,Sea (mobile),,Closed,71805,no
 ,0-22000-100-6203772,6203772_100,(inapplicable),40.583,-18.822,0,Sea (mobile),,Operational,88719,no
-,0-22000-0-6204523,6204523,(inapplicable),40.202,-38.649,0,Sea (mobile),,Operational,172276,no
+,0-22000-0-6204523,6204523,(inapplicable),40.859,-36.42,0,Sea (mobile),,Operational,172276,no
 ,0-22000-0-6204524,6204524,(inapplicable),41.714,-35.597,0,Sea (mobile),,Operational,172722,no
 ,0-22000-0-6204526,6204526,(inapplicable),41.803,-19.748,0,Sea (mobile),,Operational,172514,no
-,0-22000-0-6204527,6204527,(inapplicable),43.955,-19.068,0,Sea (mobile),,Operational,172515,no
+,0-22000-0-6204527,6204527,(inapplicable),44.024,-19.114,0,Sea (mobile),,Operational,172515,no
 ,0-22000-0-6204528,6204528,(inapplicable),40.537,-14.466,0,Sea (mobile),,Operational,171981,no
 ,0-22000-0-6204529,6204529,(inapplicable),44.055,-33.198,0,Sea (mobile),,Operational,171982,no
 ,0-22000-0-6204530,6204530,(inapplicable),44.908,-14.101,0,Sea (mobile),,Operational,171987,no
 ,0-22000-0-6204531,6204531,(inapplicable),48.289,-12.453,0,Sea (mobile),,Operational,171634,no
-,0-22000-0-6204533,6204533,(inapplicable),43.038,-16.388,0,Sea (mobile),,Operational,171642,no
-,0-22000-0-6204534,6204534,(inapplicable),44.648,-15.434,0,Sea (mobile),,Operational,172376,no
+,0-22000-0-6204533,6204533,(inapplicable),43.002,-15.661,0,Sea (mobile),,Operational,171642,no
+,0-22000-0-6204534,6204534,(inapplicable),44.69,-15.514,0,Sea (mobile),,Operational,172376,no
 ,0-22000-0-6204536,6204536,(inapplicable),44.95,-26.64,0,Sea (mobile),,Operational,172278,no
-,0-22000-0-6204537,6204537,(inapplicable),40.542,-40.483,0,Sea (mobile),,Operational,172279,no
+,0-22000-0-6204537,6204537,(inapplicable),40.049,-38.232,0,Sea (mobile),,Operational,172279,no
 ,0-22000-0-6204583,6204583,(inapplicable),64.749,-23.642,0,Sea (mobile),,Closed,97349,no
 ,0-22000-0-6204584,6204584,(inapplicable),64.062,-38.931,0,Sea (mobile),,Closed,97351,no
 ,0-22000-0-6204585,6204585,(inapplicable),61.81,4.843,0,Sea (mobile),,Closed,97103,no
@@ -9196,14 +9238,14 @@
 ,0-22000-0-6301581,6301581,(inapplicable),77.799,24.057,0,Sea (on ice),,Closed,162798,no
 ,0-22000-0-6301582,6301582,(inapplicable),70.44,30.842,0,Sea (on ice),,Closed,155763,no
 ,0-22000-0-6301583,6301583,(inapplicable),54.447,-8.468,0,Sea (on ice),,Closed,155846,no
-,0-22000-0-6301584,6301584,(inapplicable),77.999,-16.36,0,Sea (on ice),,Silent,155847,no
-,0-22000-0-6301587,6301587,(inapplicable),57.979,-37.433,0,Sea (on ice),,Operational,155765,no
+,0-22000-0-6301584,6301584,(inapplicable),77.902,-16.633,0,Sea (on ice),,Silent,155847,no
+,0-22000-0-6301587,6301587,(inapplicable),57.757,-37.899,0,Sea (on ice),,Operational,155765,no
 ,0-22000-0-6301588,6301588,(inapplicable),81.791,21.311,0,Sea (on ice),,Closed,162803,no
 ,0-22000-0-6301634,6301634,(inapplicable),58.678,-33.864,0,Sea (on ice),,Operational,169883,no
 ,0-22000-0-6301635,6301635,(inapplicable),79.773,10.715,0,Sea (on ice),,Closed,162799,no
 ,0-22000-0-6301636,6301636,(inapplicable),63.236,-31.423,0,Sea (on ice),,Operational,162961,no
 ,0-22000-0-6301637,6301637,(inapplicable),80.278,20.619,0,Sea (on ice),,Closed,162820,no
-,0-22000-0-6301641,6301641,(inapplicable),59.855,-33.647,0,Sea (on ice),,Operational,169812,no
+,0-22000-0-6301641,6301641,(inapplicable),59.813,-34.192,0,Sea (on ice),,Operational,169812,no
 ,0-22000-100-6301681,6301681_100-6301681,(inapplicable),71.768,51.464,0,Sea (mobile),,Closed,71835,no
 ,0-22000-100-6301682,6301682_100-6301682,(inapplicable),70.287,19.236,0,Sea (mobile),,Closed,71837,no
 ,0-22000-100-6401500,6401500_100-6401500,(inapplicable),61.252,-41.853,0,Sea (mobile),,Silent,71601,no
@@ -9257,8 +9299,8 @@
 ,0-22000-100-6501556,6501556_100-6501556,(inapplicable),69.597,17.98,0,Sea (mobile),,Closed,61578,no
 ,0-22000-100-6501557,6501557_100-6501557,(inapplicable),67.14,-29.924,0,Sea (mobile),,Silent,64437,no
 ,0-22000-0-6801876,6801876,(inapplicable),70.592,-17.953,0,Sea (mobile),,Closed,148749,no
-,0-22000-0-6802060,6802060,(inapplicable),54.211,-11.555,0,Sea (mobile),,Operational,175194,no
-,0-22000-0-6802061,6802061,(inapplicable),59.967,-37.495,0,Sea (mobile),,Operational,175589,no
+,0-22000-0-6802060,6802060,(inapplicable),54.365,-11.548,0,Sea (mobile),,Operational,175194,no
+,0-22000-0-6802061,6802061,(inapplicable),59.931,-37.841,0,Sea (mobile),,Operational,175589,no
 ,0-22000-0-6802062,6802062,(inapplicable),70.853,-14.225,0,Sea (mobile),,Operational,177082,no
 ,0-22000-0-6900152,6900152,(inapplicable),44.979,-24.044,0,Underwater (mobile),,Operational,77292,no
 ,0-22000-0-6900153,6900153,(inapplicable),48.65,-10.245,0,Underwater (mobile),,Operational,77364,no
@@ -9334,7 +9376,7 @@
 ,0-22000-0-7894568,7894568,(inapplicable),56.428,-6.143,0,Sea (mobile),,Closed,175201,no
 ,0-22000-0-7894569,7894569,(inapplicable),48.53,-4.657,0,Sea (mobile),,Closed,175204,no
 ,0-22000-0-7894570,7894570,(inapplicable),49.766,-15.742,0,Sea (mobile),,Operational,175209,no
-,0-22000-0-7894571,7894571,(inapplicable),69.69,-14.838,0,Sea (mobile),,Operational,177083,no
+,0-22000-0-7894571,7894571,(inapplicable),69.649,-14.646,0,Sea (mobile),,Operational,177083,no
 ,0-22000-0-7900591,7900591,(inapplicable),43.539,30.494,0,Underwater (mobile),,Closed,84193,no
 ,0-22000-0-7900592,7900592,(inapplicable),41.881,36.631,0,Underwater (mobile),,Closed,84199,no
 ,0-22000-0-7900593,7900593,(inapplicable),41.724,32.081,0,Underwater (mobile),,Closed,85021,no
@@ -9353,7 +9395,7 @@
 ,0-22000-0-3902005,3902005,Bulgaria,42.572,38.198,0,Underwater (mobile),,Silent,109117,no
 ,0-22000-0-3902006,3902006,Bulgaria,42.498,37.785,0,Underwater (mobile),,Silent,141752,no
 ,0-22000-0-3902461,3902461,Bulgaria,42.416,38.584,0,Underwater (mobile),,Silent,152682,no
-,0-22000-0-5906866,5906866,Bulgaria,43.167,32.896,0,Underwater (mobile),,Operational,152680,no
+,0-22000-0-5906866,5906866,Bulgaria,43.167,32.896,0,Underwater (mobile),,Silent,152680,no
 ,0-22000-0-5907217,5907217,Bulgaria,42.595,34.847,0,Underwater (mobile),,Silent,175636,no
 ,0-22000-0-6900803,6900803,Bulgaria,40.967,39.837,0,Underwater (mobile),,Closed,80326,no
 ,0-22000-0-6900804,6900804,Bulgaria,43.754,31.34,0,Underwater (mobile),,Closed,80325,no
@@ -9505,20 +9547,21 @@
 ,0-22000-0-4902575,4902575,Canada,41.644,-39.979,0,Underwater (mobile),,Operational,130709,no
 ,0-22000-0-4902580,4902580,Canada,54.199,-29.668,0,Underwater (mobile),,Operational,131751,no
 ,0-22000-0-4902582,4902582,Canada,52.867,-20.981,0,Underwater (mobile),,Operational,130718,no
-,0-22000-0-4902591,4902591,Canada,54.16,-44.279,0,Underwater (mobile),,Operational,131752,no
 ,0-22000-0-4902594,4902594,Canada,62.31,-38.844,0,Underwater (mobile),,Operational,131739,no
 ,0-22000-0-4902604,4902604,Canada,49.542,-40.891,0,Underwater (mobile),,Operational,146284,no
 ,0-22000-0-4902627,4902627,Canada,47.003,-39.269,0,Underwater (mobile),,Operational,148182,no
 ,0-22000-0-4902677,4902677,Canada,47.224,-41.927,0,Underwater (mobile),,Operational,153949,no
-,0-22000-0-4902686,4902686,Canada,50.522,-37.286,0,Underwater (mobile),,Operational,153706,no
-,0-22000-0-4902719,4902719,Canada,61.548,-34.683,0,Underwater (mobile),,Silent,174865,no
-,0-22000-0-4902720,4902720,Canada,58.945,-33.572,0,Underwater (mobile),,Silent,175818,no
-,0-22000-0-4902721,4902721,Canada,54.321,-43.47,0,Underwater (mobile),,Silent,175819,no
+,0-22000-0-4902686,4902686,Canada,51.384,-36.557,0,Underwater (mobile),,Operational,153706,no
+,0-22000-0-4902688,4902688,Canada,48.245,-43.87,0,Underwater (mobile),,Operational,153708,no
+,0-22000-0-4902719,4902719,Canada,63.427,-32.627,0,Underwater (mobile),,Operational,174865,no
+,0-22000-0-4902720,4902720,Canada,59.408,-33.602,0,Underwater (mobile),,Operational,175818,no
+,0-22000-0-4902721,4902721,Canada,54.55,-44.202,0,Underwater (mobile),,Operational,175819,no
 ,0-22000-0-4902723,4902723,Canada,47.721,-43.711,0,Underwater (mobile),,Operational,175654,no
-,0-22000-0-4902724,4902724,Canada,52.073,-44.999,0,Underwater (mobile),,Silent,175820,no
-,0-22000-0-4902728,4902728,Canada,55.165,-37.993,0,Underwater (mobile),,Silent,175821,no
-,0-22000-0-4902732,4902732,Canada,57.71,-44.98,0,Underwater (mobile),,Silent,174870,no
-,0-22000-0-4902743,4902743,Canada,59.307,-32.833,0,Underwater (mobile),,Silent,175822,no
+,0-22000-0-4902724,4902724,Canada,52.159,-43.341,0,Underwater (mobile),,Operational,175820,no
+,0-22000-0-4902728,4902728,Canada,53.856,-38.291,0,Underwater (mobile),,Operational,175821,no
+,0-22000-0-4902731,4902731,Canada,46.611,-43.937,0,Underwater (mobile),,Operational,174869,no
+,0-22000-0-4902735,4902735,Canada,55.524,-44.552,0,Underwater (mobile),,Operational,174868,no
+,0-22000-0-4902743,4902743,Canada,60.353,-32.544,0,Underwater (mobile),,Operational,175822,no
 ,0-22000-0-6801853,6801853,Canada,50.219,-29.465,0,Sea (mobile),,Closed,148707,no
 ,0-22000-0-7801552,7801552,Canada,60.461,-1.505,0,Sea (on ice),,Unknown,169470,no
 ,0-22000-0-1902659,1902659,Denmark,78.8,-9.003,0,Underwater (mobile),,Silent,152938,no
@@ -10051,7 +10094,7 @@
 ,0-22000-0-UFBXRBL,UFBXRBL,France,40.7,29.4,0,Sea (mobile),,Closed,94518,no
 ,0-22000-0-UMNMA4J,UMNMA4J,France,42.25,7.2,0,Sea (mobile),,Operational,95659,no
 ,0-22000-0-URRRMDR,URRRMDR,France,46.11,-1.28,0,Sea (mobile),,Operational,94636,no
-,0-22000-0-UUCRDEK,UUCRDEK,France,43.26,5.33,0,Sea (mobile),,Operational,125485,no
+,0-22000-0-UUCRDEK,UUCRDEK,France,43.07,6.07,0,Sea (mobile),,Silent,125485,no
 ,0-22000-0-UWT9F9S,UWT9F9S,France,43.3,5.3,0,Sea (mobile),,Closed,100793,no
 ,0-22000-0-VYDDKYM,VYDDKYM,France,45.62,-1.03,0,Sea (mobile),,Operational,94798,no
 ,0-22000-0-XJQ76RW,XJQ76RW,France,46.23,-21.35,0,Sea (mobile),,Closed,125498,no
@@ -10104,6 +10147,7 @@
 ,0-22000-0-3901669,3901669,Germany,49.894,-38.832,0,Underwater (mobile),,Closed,60442,no
 ,0-22000-0-3902488,3902488,Germany,57.175,20.166,0,Underwater (mobile),,Operational,143569,no
 ,0-22000-0-3902588,3902588,Germany,40.851,-10.081,0,Underwater (mobile),,Operational,156801,no
+,0-22000-0-3902761,3902761,Germany,81.765,30.581,0,Underwater (mobile),,Operational,178129,no
 ,0-22000-0-3DZWCKX,3DZWCKX,Germany,53.9,8.7,0,Sea (mobile),,Operational,139693,no
 ,0-22000-0-3LU8WXF,3LU8WXF,Germany,50.1,-1,0,Sea (mobile),,Closed,95621,no
 ,0-22000-0-3ZLJERM,3ZLJERM,Germany,71.9,20.49,0,Sea (mobile),,Operational,139658,no
@@ -10335,7 +10379,7 @@
 ,0-22000-0-6904112,6904112,Germany,52.201,-22.708,0,Underwater (mobile),,Closed,98222,no
 ,0-22000-0-6904116,6904116,Germany,58.161,19.833,0,Underwater (mobile),,Closed,92085,no
 ,0-22000-0-6904117,6904117,Germany,57.484,19.838,0,Underwater (mobile),,Closed,91304,no
-,0-22000-0-6904120,6904120,Germany,56.168,-13.294,0,Underwater (mobile),,Silent,93932,no
+,0-22000-0-6904120,6904120,Germany,56.168,-13.294,0,Underwater (mobile),,Closed,93932,no
 ,0-22000-0-6904121,6904121,Germany,60.511,-17.641,0,Underwater (mobile),,Operational,92840,no
 ,0-22000-0-6904141,6904141,Germany,42.041,-19.367,0,Underwater (mobile),,Operational,112210,no
 ,0-22000-0-6904216,6904216,Germany,44.965,-10.933,0,Underwater (mobile),,Operational,144458,no
@@ -10387,6 +10431,7 @@
 ,0-22000-0-7902186,7902186,Germany,68.281,-15.853,0,Underwater (mobile),,Operational,175376,no
 ,0-22000-0-7902187,7902187,Germany,63.135,-8.299,0,Underwater (mobile),,Operational,175377,no
 ,0-22000-0-7902291,7902291,Germany,66.318,-4.943,0,Underwater (mobile),,Operational,169752,no
+,0-22000-0-7JUB4ZK,7JUB4ZK,Germany,47.5,-6.6,0,Sea (mobile),,Silent,127187,no
 ,0-22000-0-7KCJGTD,7KCJGTD,Germany,49.4,-3.9,0,Sea (mobile),,Closed,95343,no
 ,0-22000-0-7KS7J7Z,7KS7J7Z,Germany,40.8,29.2,0,Sea (mobile),,Closed,141558,no
 ,0-22000-0-7MHELEB,7MHELEB,Germany,51.96,4.04,0,Sea (mobile),,Operational,95310,no
@@ -10632,6 +10677,7 @@
 ,0-22000-0-8DLTDVS,8DLTDVS,Japan,41.4,3.2,0,Sea (mobile),,Silent,134419,no
 ,0-22000-0-FCY9EWN,FCY9EWN,Japan,72.6,28.2,0,Sea (mobile),,Silent,174433,no
 ,0-22000-0-NVHT7RP,NVHT7RP,Japan,43.4,-12.3,0,Sea (mobile),,Silent,134797,no
+,0-22000-0-THEUYGY,THEUYGY,Japan,49.6,-10.8,0,Sea (mobile),,Silent,176530,no
 ,0-22000-0-TUZHQDM,TUZHQDM,Japan,50.1,-3.1,0,Sea (mobile),,Closed,141462,no
 ,0-22000-0-WKEY8UK,WKEY8UK,Japan,70.6,32.3,0,Sea (mobile),,Operational,176361,no
 ,0-22000-0-ZBWCLYL,ZBWCLYL,Japan,43.2,-38.5,0,Sea (mobile),,Operational,132659,no
@@ -10675,7 +10721,7 @@
 ,0-22000-0-1902698,1902698,Norway,71.103,12.703,0,Underwater (mobile),,Silent,153944,no
 ,0-22000-0-1902899,1902899,Norway,72.457,10.049,0,Underwater (mobile),,Operational,175650,no
 ,0-22000-0-1902900,1902900,Norway,68.615,2.613,0,Underwater (mobile),,Operational,175651,no
-,0-22000-0-1902901,1902901,Norway,64.17,-5.239,0,Underwater (mobile),,Operational,177773,no
+,0-22000-0-1902901,1902901,Norway,64.113,-5.091,0,Underwater (mobile),,Operational,177773,no
 ,0-22000-0-1902902,1902902,Norway,64.507,-5.113,0,Underwater (mobile),,Operational,177539,no
 ,0-22000-0-2903771,2903771,Norway,67.399,-10.138,0,Underwater (mobile),,Operational,132611,no
 ,0-22000-0-2903794,2903794,Norway,69.768,4.365,0,Underwater (mobile),,Closed,145518,no
@@ -10818,7 +10864,7 @@
 ,0-22000-0-2LY6FKR,2LY6FKR,Russian Federation,72.3,24.4,0,Sea (mobile),,Silent,94741,no
 ,0-22000-0-4SLGHSJ,4SLGHSJ,Russian Federation,73.6,37.8,0,Sea (mobile),,Silent,141251,no
 ,0-22000-0-5ZQCA7C,5ZQCA7C,Russian Federation,68.3,43.9,0,Sea (mobile),,Operational,94329,no
-,0-22000-0-6UFJFVL,6UFJFVL,Russian Federation,71.2,35.2,0,Sea (mobile),,Operational,153718,no
+,0-22000-0-6UFJFVL,6UFJFVL,Russian Federation,71,36.2,0,Sea (mobile),,Silent,153718,no
 ,0-22000-0-BHMXU4J,BHMXU4J,Russian Federation,78,14.2,0,Sea (mobile),,Operational,95363,no
 ,0-22000-0-DRJUMEL,DRJUMEL,Russian Federation,66.2,40.3,0,Sea (mobile),,Silent,129113,no
 ,0-22000-0-GJXAB7J,GJXAB7J,Russian Federation,73,31.3,0,Sea (mobile),,Silent,135722,no
@@ -10827,7 +10873,7 @@
 ,0-22000-0-JUPX2RU,JUPX2RU,Russian Federation,70.5,50.3,0,Sea (mobile),,Closed,95163,no
 ,0-22000-0-KZX6LVD,KZX6LVD,Russian Federation,66.2,2.5,0,Sea (mobile),,Operational,108781,no
 ,0-22000-0-LVDUYGE,LVDUYGE,Russian Federation,69.3,32.9,0,Sea (mobile),,Silent,108237,no
-,0-22000-0-RPFSSGW,RPFSSGW,Russian Federation,69.1,36.4,0,Sea (mobile),,Operational,96674,no
+,0-22000-0-RPFSSGW,RPFSSGW,Russian Federation,65.3,39.5,0,Sea (mobile),,Silent,96674,no
 ,0-22000-0-WZY7WUA,WZY7WUA,Russian Federation,59.2,22.3,0,Sea (mobile),,Silent,128882,no
 ,0-22000-0-XBNS4NG,XBNS4NG,Russian Federation,69.3,32.8,0,Sea (mobile),,Silent,117879,no
 ,0-22000-0-ZFNN88K,ZFNN88K,Russian Federation,69,40.5,0,Sea (mobile),,Silent,153719,no
@@ -10850,7 +10896,8 @@
 ,0-22000-63-6100196,6100196_063,Spain,41.913,3.65,0,Sea (fixed),,Closed,169572,no
 ,0-22000-64-6100196,6100196_064,Spain,41.913,3.65,0,Sea (fixed),,Operational,161712,no
 ,0-22000-65-6100196,6100196_065,Spain,41.913,3.65,0,Sea (fixed),,Closed,175628,no
-,0-22000-66-6100196,6100196_066,Spain,41.913,3.65,0,Sea (fixed),,Operational,176586,no
+,0-22000-66-6100196,6100196_066,Spain,41.913,3.65,0,Sea (fixed),,Closed,176586,no
+,0-22000-67-6100196,6100196_067,Spain,41.913,3.65,0,Sea (fixed),,Operational,178084,no
 ,0-22000-60-6100280,6100280_060,Spain,40.684,1.467,0,Sea (fixed),,Operational,145530,no
 ,0-22000-62-6100280,6100280_062,Spain,40.684,1.467,0,Sea (fixed),,Closed,146300,no
 ,0-22000-63-6100280,6100280_063,Spain,40.684,1.467,0,Sea (fixed),,Closed,148191,no
@@ -10861,7 +10908,8 @@
 ,0-22000-68-6100280,6100280_068,Spain,40.684,1.467,0,Sea (fixed),,Closed,161711,no
 ,0-22000-69-6100280,6100280_069,Spain,40.684,1.467,0,Sea (fixed),,Closed,170123,no
 ,0-22000-71-6100280,6100280_071,Spain,40.684,1.467,0,Sea (fixed),,Closed,175627,no
-,0-22000-72-6100280,6100280_072,Spain,40.684,1.467,0,Sea (fixed),,Operational,176585,no
+,0-22000-72-6100280,6100280_072,Spain,40.684,1.467,0,Sea (fixed),,Closed,176585,no
+,0-22000-73-6100280,6100280_073,Spain,40.684,1.467,0,Sea (fixed),,Operational,178083,no
 ,0-22000-61-6200024,6200024_061,Spain,43.644,-3.054,0,Sea (fixed),,Operational,145522,no
 ,0-22000-63-6200024,6200024_063,Spain,43.644,-3.054,0,Sea (fixed),,Closed,146302,no
 ,0-22000-64-6200024,6200024_064,Spain,43.644,-3.054,0,Sea (fixed),,Closed,148190,no
@@ -10872,7 +10920,8 @@
 ,0-22000-69-6200024,6200024_069,Spain,43.644,-3.054,0,Sea (fixed),,Closed,161703,no
 ,0-22000-70-6200024,6200024_070,Spain,43.644,-3.054,0,Sea (fixed),,Closed,170128,no
 ,0-22000-72-6200024,6200024_072,Spain,43.644,-3.054,0,Sea (fixed),,Closed,175620,no
-,0-22000-73-6200024,6200024_073,Spain,43.644,-3.054,0,Sea (fixed),,Operational,176580,no
+,0-22000-73-6200024,6200024_073,Spain,43.644,-3.054,0,Sea (fixed),,Closed,176580,no
+,0-22000-74-6200024,6200024_074,Spain,43.644,-3.054,0,Sea (fixed),,Operational,178077,no
 ,0-22000-61-6200025,6200025_061,Spain,43.749,-6.161,0,Sea (fixed),,Operational,145528,no
 ,0-22000-63-6200025,6200025_063,Spain,43.749,-6.161,0,Sea (fixed),,Closed,146305,no
 ,0-22000-64-6200025,6200025_064,Spain,43.749,-6.161,0,Sea (fixed),,Operational,148192,no
@@ -10885,7 +10934,8 @@
 ,0-22000-72-6200025,6200025_072,Spain,43.749,-6.161,0,Sea (fixed),,Closed,161702,no
 ,0-22000-73-6200025,6200025_073,Spain,43.749,-6.161,0,Sea (fixed),,Closed,170129,no
 ,0-22000-75-6200025,6200025_075,Spain,43.749,-6.161,0,Sea (fixed),,Closed,175619,no
-,0-22000-76-6200025,6200025_076,Spain,43.749,-6.161,0,Sea (fixed),,Operational,176579,no
+,0-22000-76-6200025,6200025_076,Spain,43.749,-6.161,0,Sea (fixed),,Closed,176579,no
+,0-22000-77-6200025,6200025_077,Spain,43.749,-6.161,0,Sea (fixed),,Operational,178076,no
 ,0-22000-62-6200082,6200082_062,Spain,44.138,-7.679,0,Sea (fixed),,Operational,145525,no
 ,0-22000-64-6200082,6200082_064,Spain,44.138,-7.679,0,Sea (fixed),,Closed,146308,no
 ,0-22000-67-6200082,6200082_067,Spain,44.138,-7.679,0,Sea (fixed),,Operational,150297,no
@@ -10895,7 +10945,8 @@
 ,0-22000-71-6200082,6200082_071,Spain,44.138,-7.679,0,Sea (fixed),,Closed,161692,no
 ,0-22000-72-6200082,6200082_072,Spain,44.138,-7.679,0,Sea (fixed),,Closed,170127,no
 ,0-22000-74-6200082,6200082_074,Spain,44.138,-7.679,0,Sea (fixed),,Closed,175618,no
-,0-22000-75-6200082,6200082_075,Spain,44.138,-7.679,0,Sea (fixed),,Operational,176578,no
+,0-22000-75-6200082,6200082_075,Spain,44.138,-7.679,0,Sea (fixed),,Closed,176578,no
+,0-22000-76-6200082,6200082_076,Spain,44.138,-7.679,0,Sea (fixed),,Operational,178075,no
 ,0-22000-60-6200083,6200083_060,Spain,43.496,-9.211,0,Sea (fixed),,Operational,145519,no
 ,0-22000-62-6200083,6200083_062,Spain,43.496,-9.211,0,Sea (fixed),,Closed,146299,no
 ,0-22000-63-6200083,6200083_063,Spain,43.496,-9.211,0,Sea (fixed),,Closed,148189,no
@@ -10906,7 +10957,8 @@
 ,0-22000-69-6200083,6200083_069,Spain,43.496,-9.211,0,Sea (fixed),,Closed,161693,no
 ,0-22000-70-6200083,6200083_070,Spain,43.496,-9.211,0,Sea (fixed),,Operational,170126,no
 ,0-22000-73-6200083,6200083_073,Spain,43.496,-9.211,0,Sea (fixed),,Closed,175617,no
-,0-22000-74-6200083,6200083_074,Spain,43.496,-9.211,0,Sea (fixed),,Operational,176577,no
+,0-22000-74-6200083,6200083_074,Spain,43.496,-9.211,0,Sea (fixed),,Closed,176577,no
+,0-22000-75-6200083,6200083_075,Spain,43.496,-9.211,0,Sea (fixed),,Operational,178074,no
 ,0-22000-60-6200084,6200084_060,Spain,42.118,-9.429,0,Sea (fixed),,Operational,145531,no
 ,0-22000-63-6200084,6200084_063,Spain,42.118,-9.429,0,Sea (fixed),,Closed,146301,no
 ,0-22000-64-6200084,6200084_064,Spain,42.118,-9.429,0,Sea (fixed),,Closed,148193,no
@@ -10917,7 +10969,8 @@
 ,0-22000-69-6200084,6200084_069,Spain,42.118,-9.429,0,Sea (fixed),,Closed,161691,no
 ,0-22000-70-6200084,6200084_070,Spain,42.118,-9.429,0,Sea (fixed),,Closed,170125,no
 ,0-22000-72-6200084,6200084_072,Spain,42.118,-9.429,0,Sea (fixed),,Closed,175616,no
-,0-22000-73-6200084,6200084_073,Spain,42.118,-9.429,0,Sea (fixed),,Operational,176576,no
+,0-22000-73-6200084,6200084_073,Spain,42.118,-9.429,0,Sea (fixed),,Closed,176576,no
+,0-22000-74-6200084,6200084_074,Spain,42.118,-9.429,0,Sea (fixed),,Operational,178088,no
 ,0-22000-0-6900230,6900230,Spain,42.336,-10.057,0,Underwater (mobile),,Closed,85918,no
 ,0-22000-0-6900659,6900659,Spain,41.702,4.19,0,Underwater (mobile),,Closed,67151,no
 ,0-22000-0-6900760,6900760,Spain,48.406,-16.249,0,Underwater (mobile),,Closed,78985,no
@@ -10968,7 +11021,9 @@
 ,0-22000-0-2901951,2901951,United Kingdom (the),72.201,21.118,0,Underwater (mobile),,Operational,176424,no
 ,0-22000-0-2901953,2901953,United Kingdom (the),66.938,-28.759,0,Underwater (mobile),,Operational,176095,no
 ,0-22000-0-2901954,2901954,United Kingdom (the),65.581,-35.871,0,Underwater (mobile),,Operational,177949,no
+,0-22000-0-2901955,2901955,United Kingdom (the),68.036,-31.095,0,Underwater (mobile),,Operational,177988,no
 ,0-22000-0-2901956,2901956,United Kingdom (the),66.73,-31.765,0,Underwater (mobile),,Operational,177950,no
+,0-22000-0-2901957,2901957,United Kingdom (the),68.29,-30.765,0,Underwater (mobile),,Operational,177989,no
 ,0-22000-0-2901958,2901958,United Kingdom (the),58.061,-22.705,0,Underwater (mobile),,Operational,176322,no
 ,0-22000-0-2901959,2901959,United Kingdom (the),57.608,-12.32,0,Underwater (mobile),,Operational,176299,no
 ,0-22000-0-2901960,2901960,United Kingdom (the),57.938,-22.161,0,Underwater (mobile),,Operational,176321,no
@@ -10997,7 +11052,7 @@
 ,0-22000-0-3VULCYK,3VULCYK,United Kingdom (the),58.1,-2,0,Sea (mobile),,Operational,94369,no
 ,0-22000-0-4900065,4900065,United Kingdom (the),63.778,-29.058,0,Underwater (mobile),,Closed,77637,no
 ,0-22000-0-4900066,4900066,United Kingdom (the),64.048,-28.442,0,Underwater (mobile),,Closed,77459,no
-,0-22000-0-4903670,4903670,United Kingdom (the),42.657,-18.178,0,Underwater (mobile),,Operational,144886,no
+,0-22000-0-4903670,4903670,United Kingdom (the),42.845,-18.445,0,Underwater (mobile),,Operational,144886,no
 ,0-22000-0-4ANFBRL,4ANFBRL,United Kingdom (the),60.25,-33.42,0,Sea (mobile),,Closed,95351,no
 ,0-22000-0-4LNVLEB,4LNVLEB,United Kingdom (the),52.6,2,0,Sea (mobile),,Closed,97166,no
 ,0-22000-0-4MBUR2D,4MBUR2D,United Kingdom (the),57.4,10.5,0,Sea (mobile),,Operational,111145,no
@@ -11132,7 +11187,7 @@
 ,0-22000-0-9SYU6TM,9SYU6TM,United Kingdom (the),50.1,-15.4,0,Sea (mobile),,Closed,115464,no
 ,0-22000-0-9XSLPBA,9XSLPBA,United Kingdom (the),57.6,-7.1,0,Sea (mobile),,Operational,131195,no
 ,0-22000-0-AGNWMFW,AGNWMFW,United Kingdom (the),53.3,-5.5,0,Sea (mobile),,Operational,95152,no
-,0-22000-0-AGUUBJB,AGUUBJB,United Kingdom (the),51.6,-3.9,0,Sea (mobile),,Operational,95358,no
+,0-22000-0-AGUUBJB,AGUUBJB,United Kingdom (the),55.6,-5,0,Sea (mobile),,Silent,95358,no
 ,0-22000-0-AHSBERV,AHSBERV,United Kingdom (the),50.3,-2.2,0,Sea (mobile),,Operational,97123,no
 ,0-22000-0-AHUV4ZH,AHUV4ZH,United Kingdom (the),51.45,-5.5,0,Sea (mobile),,Silent,95197,no
 ,0-22000-0-AHXS2YR,AHXS2YR,United Kingdom (the),54,5.6,0,Sea (mobile),,Operational,97416,no
@@ -11142,7 +11197,7 @@
 ,0-22000-0-BSY9NJW,BSY9NJW,United Kingdom (the),51.3,3.2,0,Sea (mobile),,Closed,140926,no
 ,0-22000-0-CYGCKHH,CYGCKHH,United Kingdom (the),50.8,-1.3,0,Sea (mobile),,Silent,94530,no
 ,0-22000-0-DPVMZPV,DPVMZPV,United Kingdom (the),51.9,1.2,0,Sea (mobile),,Operational,94946,no
-,0-22000-0-DWEFBFY,DWEFBFY,United Kingdom (the),60.7,-2.4,0,Sea (mobile),,Operational,96172,no
+,0-22000-0-DWEFBFY,DWEFBFY,United Kingdom (the),60.7,-2.5,0,Sea (mobile),,Operational,96172,no
 ,0-22000-0-DXFSB4G,DXFSB4G,United Kingdom (the),54.1,-4.4,0,Sea (mobile),,Silent,94852,no
 ,0-22000-0-DXSHNGW,DXSHNGW,United Kingdom (the),50.6,-0.9,0,Sea (mobile),,Operational,162596,no
 ,0-22000-0-EAJ3GDS,EAJ3GDS,United Kingdom (the),50.3,-2,0,Sea (mobile),,Operational,95773,no
@@ -11271,7 +11326,7 @@
 ,0-22000-0-3902679,3902679,United States (the),48.884,-17.231,0,Underwater (mobile),,Operational,168616,no
 ,0-22000-0-3902689,3902689,United States (the),43.688,-34.055,0,Underwater (mobile),,Operational,168944,no
 ,0-22000-0-3902798,3902798,United States (the),46.782,-11.753,0,Underwater (mobile),,Operational,175345,no
-,0-22000-0-3902810,3902810,United States (the),43.862,-23.073,0,Underwater (mobile),,Operational,177219,no
+,0-22000-0-3902810,3902810,United States (the),43.995,-21.499,0,Underwater (mobile),,Silent,177219,no
 ,0-22000-0-3902820,3902820,United States (the),44.881,-43.112,0,Underwater (mobile),,Silent,177238,no
 ,0-22000-0-3902821,3902821,United States (the),44.313,-19.407,0,Underwater (mobile),,Operational,177240,no
 ,0-22000-0-3HKUB7N,3HKUB7N,United States (the),59,0.6,0,Sea (mobile),,Silent,127534,no
@@ -12006,8 +12061,7 @@
 ,0-22000-0-8ATT5HW,8ATT5HW,United States (the),57.9,11.3,0,Sea (mobile),,Operational,94749,no
 ,0-22000-0-8HEGDYC,8HEGDYC,United States (the),43.1,5.9,0,Sea (mobile),,Silent,153576,no
 ,0-22000-0-8MCVW8Y,8MCVW8Y,United States (the),50.4,0.2,0,Sea (mobile),,Silent,149764,no
-,0-22000-0-8RP7ZLH,8RP7ZLH,United States (the),52.5,-42.4,0,Sea (mobile),,Operational,131255,no
-,0-22000-0-9ADC3TA,9ADC3TA,United States (the),46.1,-16.4,0,Sea (mobile),,Operational,96789,no
+,0-22000-0-8RP7ZLH,8RP7ZLH,United States (the),52.5,-42.4,0,Sea (mobile),,Silent,131255,no
 ,0-22000-0-9RFSYAU,9RFSYAU,United States (the),40,-33,0,Sea (mobile),,Silent,132932,no
 ,0-22000-0-9UYWTQT,9UYWTQT,United States (the),59.6,-3.1,0,Sea (mobile),,Silent,141380,no
 ,0-22000-0-9ZCD4HY,9ZCD4HY,United States (the),46.9,-7.1,0,Sea (mobile),,Silent,128163,no
@@ -12019,7 +12073,6 @@
 ,0-22000-0-AXNSWNE,AXNSWNE,United States (the),40.8,18.3,0,Sea (mobile),,Operational,127768,no
 ,0-22000-0-AYKUX7R,AYKUX7R,United States (the),47.8,-15.5,0,Sea (mobile),,Closed,95332,no
 ,0-22000-0-BAECMLA,BAECMLA,United States (the),44.4,8.9,0,Sea (mobile),,Closed,117894,no
-,0-22000-0-BEXBEHX,BEXBEHX,United States (the),49.5,-0.1,0,Sea (mobile),,Silent,159766,no
 ,0-22000-0-BFE8V8H,BFE8V8H,United States (the),51.1,2,0,Sea (mobile),,Closed,127764,no
 ,0-22000-0-BPZEVQE,BPZEVQE,United States (the),51.9,4,0,Sea (mobile),,Closed,118156,no
 ,0-22000-0-CFGD7MS,CFGD7MS,United States (the),52.8,-4.1,0,Sea (mobile),,Closed,128164,no
@@ -12054,7 +12107,6 @@
 ,0-22000-0-KQV2AVL,KQV2AVL,United States (the),45,-36.1,0,Sea (mobile),,Silent,95235,no
 ,0-22000-0-KUWTU5A,KUWTU5A,United States (the),49.7,-3.5,0,Sea (mobile),,Closed,118470,no
 ,0-22000-0-KYT67YR,KYT67YR,United States (the),53.8,8.8,0,Sea (mobile),,Operational,125502,no
-,0-22000-0-LED7NER,LED7NER,United States (the),43.1,9.1,0,Sea (mobile),,Silent,153517,no
 ,0-22000-0-LKYVYEX,LKYVYEX,United States (the),43.4,-9.6,0,Sea (mobile),,Operational,110494,no
 ,0-22000-0-LNP5N9X,LNP5N9X,United States (the),44.1,14,0,Sea (mobile),,Silent,141022,no
 ,0-22000-0-LQTFDEY,LQTFDEY,United States (the),51.9,4,0,Sea (mobile),,Operational,95122,no
