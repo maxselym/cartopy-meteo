@@ -62,9 +62,6 @@ SYNOP_BEGIN_HOUR = _integer("SYNOP_BEGIN_HOUR", 12)
 SYNOP_END_HOUR = _integer("SYNOP_END_HOUR", 16)
 if not (0 <= SYNOP_BEGIN_HOUR <= 23 and 0 <= SYNOP_END_HOUR <= 23):
     raise ValueError("Часы SYNOP должны находиться в диапазоне 0..23")
-if SYNOP_BEGIN_HOUR > SYNOP_END_HOUR:
-    raise ValueError("SYNOP_BEGIN_HOUR не может быть больше SYNOP_END_HOUR")
-
 SYNOP_BEGIN = _required("SYNOP_BEGIN", f"{METEO_DATE}{SYNOP_BEGIN_HOUR:02d}00")
 SYNOP_END = _required("SYNOP_END", f"{METEO_DATE}{SYNOP_END_HOUR:02d}59")
 if (
