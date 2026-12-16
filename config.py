@@ -92,3 +92,13 @@ if SYNOP_DELAY < 0:
 SYNOP_STATIONS_FILE = ROOT / _required("SYNOP_STATIONS_FILE", "synop/stations_selected.csv")
 SYNOP_OUTPUT_FILE = ROOT / _required("SYNOP_OUTPUT_FILE", "synop/synop_selected.csv")
 SYNOP_FAILED_FILE = ROOT / _required("SYNOP_FAILED_FILE", "synop/synop_failed_stations.csv")
+
+# Двузначные WMO-блоки для архивной выборки SYNOP.
+SYNOP_BLOCKS_RAW = _required("SYNOP_BLOCKS", "20,27")
+SYNOP_BLOCKS = tuple(dict.fromkeys(
+    item.strip() for item in SYNOP_BLOCKS_RAW.split(",") if item.strip()
+))
+if not SYNOP_BLOCKS or any(
+    len(item) != 2 or not item.isdigit() for item in SYNOP_BLOCKS
+):
+    raise ValueError("SYNOP_BLOCKS должен содержать двузначные номера через запятую")
