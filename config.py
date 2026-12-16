@@ -65,11 +65,19 @@ if not (0 <= SYNOP_BEGIN_HOUR <= 23 and 0 <= SYNOP_END_HOUR <= 23):
 if SYNOP_BEGIN_HOUR > SYNOP_END_HOUR:
     raise ValueError("SYNOP_BEGIN_HOUR не может быть больше SYNOP_END_HOUR")
 
-SYNOP_BEGIN = f"{METEO_DATE}{SYNOP_BEGIN_HOUR:02d}00"
-SYNOP_END = f"{METEO_DATE}{SYNOP_END_HOUR:02d}59"
+SYNOP_BEGIN = _required("SYNOP_BEGIN", f"{METEO_DATE}{SYNOP_BEGIN_HOUR:02d}00")
+SYNOP_END = _required("SYNOP_END", f"{METEO_DATE}{SYNOP_END_HOUR:02d}59")
+if (
+    len(SYNOP_BEGIN) != 12
+    or len(SYNOP_END) != 12
+    or not SYNOP_BEGIN.isdigit()
+    or not SYNOP_END.isdigit()
+    or SYNOP_BEGIN > SYNOP_END
+):
+    raise ValueError("SYNOP_BEGIN и SYNOP_END должны быть YYYYMMDDHHMM и образовывать корректный интервал")
 
 GFS_FILENAME = f"gfs.t{GFS_CYCLE}z.pgrb2.0p25.f{GFS_FORECAST_HOUR}"
-GFS_OUTPUT_DIR = ROOT / _required("GFS_OUTPUT_DIR", "data")
+GFS_OUTPUT_DIR = ROOT / _required("GFS_OUTPUT_DIR", "download/data")
 GFS_FILE = GFS_OUTPUT_DIR / GFS_FILENAME
 
 DOWNLOAD_TIMEOUT = _integer("DOWNLOAD_TIMEOUT", 180)
