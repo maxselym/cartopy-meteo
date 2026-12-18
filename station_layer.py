@@ -24,12 +24,13 @@ STATIONS_FILE = DATA_DIR / "stations.csv"
 DATA_CRS = ccrs.PlateCarree()
 
 # --------------------------------------------------
-# Оформление пуансонов
+# Оформление классического WMO-пуансона
 # --------------------------------------------------
 
 FONT_SIZE = 8
 SPACING = 10
 
+# Классическая станционная модель выводится одним цветом.
 PLOT_COLOR = "#171717"
 
 BARB_LENGTH = 5.5
@@ -112,7 +113,7 @@ def _pressure_code(value: Any) -> float:
 
 
 def _temperature(value: Any) -> float:
-    """Температура с округлением до целого градуса."""
+    """Температура в целых градусах Цельсия для компактного WMO-пуансона."""
 
     number = _number(value)
 
@@ -120,6 +121,22 @@ def _temperature(value: Any) -> float:
         return np.nan
 
     return round(number)
+
+
+def _pressure_change_code(value: Any) -> float:
+    """
+    Кодирует величину трёхчасового изменения давления в десятых гПа.
+
+    Знак не выводится: направление изменения передаёт символ тенденции.
+    Например, 1.2 гПа -> 12.
+    """
+
+    change = _number(value)
+
+    if change is None:
+        return np.nan
+
+    return round(abs(change) * 10)
 
 
 def _masked(values: list[float]) -> np.ma.MaskedArray:
@@ -285,7 +302,7 @@ def add_station_plots(ax) -> dict[str, int]:
         temperature,
         formatter=lambda value: f"{value:.0f}",
         fontsize=FONT_SIZE,
-        color="#b71c1c",
+        color=PLOT_COLOR,
         fontweight="medium",
     )
 
@@ -300,7 +317,7 @@ def add_station_plots(ax) -> dict[str, int]:
         dewpoint,
         formatter=lambda value: f"{value:.0f}",
         fontsize=FONT_SIZE,
-        color="#1565c0",
+        color=PLOT_COLOR,
         fontweight="medium",
     )
 
@@ -357,9 +374,7 @@ def add_station_plots(ax) -> dict[str, int]:
 
         changes = _masked(
             [
-                val
-                if (val := _number(stations[i].get("pressure_change"))) is not None
-                else np.nan
+                _pressure_change_code(stations[i].get("pressure_change"))
                 for i in tendency_indices
             ]
         )
@@ -367,7 +382,7 @@ def add_station_plots(ax) -> dict[str, int]:
         tendency_plot.plot_parameter(
             "S",
             changes,
-            formatter=lambda value: f"{value:.1f}",
+            formatter=lambda value: f"{value:02.0f}",
             fontsize=FONT_SIZE - 1,
             color=PLOT_COLOR,
         )
