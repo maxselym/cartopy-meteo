@@ -56,6 +56,37 @@ def _wind_speed_to_knots(speed: float | None, unit: str | None) -> float | None:
     return None
 
 
+def _prepare_synop_message(raw_message: str) -> str:
+    """
+    Remove isolated groups that the installed pymetdecoder cannot decode.
+
+    A 4/xxx pressure group in section 1 means that the pressure value is
+    missing; it must not invalidate the remaining observation. The 55408
+    supplementary group is also unsupported by the current decoder build.
+    """
+    tokens = raw_message.replace("=", " ").split()
+    prepared: list[str] = []
+    section_3 = False
+
+    for token in tokens:
+        if token == "333":
+            section_3 = True
+            prepared.append(token)
+            continue
+
+        if not section_3 and re.fullmatch(r"4/[0-9/]{3}", token):
+            LOGGER.debug("Пропущена группа давления без значения: %s", token)
+            continue
+
+        if section_3 and token == "55408":
+            LOGGER.debug("Пропущена неподдерживаемая дополнительная группа: %s", token)
+            continue
+
+        prepared.append(token)
+
+    return " ".join(prepared)
+
+
 def decode_synop_row(row: dict[str, str]) -> dict[str, Any]:
     """
     Decode one OGIMET CSV row containing a complete land SYNOP (AAXX).
@@ -68,7 +99,7 @@ def decode_synop_row(row: dict[str, str]) -> dict[str, Any]:
         raise ValueError(f"Некорректный WMO_ID: {wmo_id!r}")
 
     raw_message = (row.get("PARTE") or "").strip()
-    message = raw_message.replace("=", " ").strip()
+    message = _prepare_synop_message(raw_message)
     if not message.startswith("AAXX"):
         raise ValueError(f"{wmo_id}: ожидалась наземная депеша AAXX")
 
@@ -164,6 +195,8 @@ def load_synop_reports(
         "rows_read": 0,
         "decoded": 0,
         "decode_errors": 0,
+        "skipped_non_land": 0,
+        "skipped_subhourly": 0,
     }
 
     for path in paths:
@@ -183,6 +216,22 @@ def load_synop_reports(
 
             for row_number, row in enumerate(reader, start=2):
                 stats["rows_read"] += 1
+
+                # Ship reports (OOXX/BBXX) are not land-station plots.
+                raw_message = (row.get("PARTE") or "").strip()
+                report_type = raw_message.split(maxsplit=1)[0] if raw_message else ""
+                if report_type != "AAXX":
+                    stats["skipped_non_land"] += 1
+                    continue
+
+                # This layer plots hourly synoptic observations. Automatic
+                # 10-minute reports have the same YYGG hour and would otherwise
+                # compete with the hourly report for the same station/time.
+                minute = (row.get("MINUTO") or "").strip()
+                if minute and minute != "00":
+                    stats["skipped_subhourly"] += 1
+                    continue
+
                 try:
                     reports.append(decode_synop_row(row))
                     stats["decoded"] += 1
