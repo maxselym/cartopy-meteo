@@ -206,6 +206,9 @@ def add_station_plots(ax) -> dict[str, int]:
         "plotted_stations": 0,
         "missing_coordinates": 0,
         "missing_wind": 0,
+        "decode_errors": 0,
+        "skipped_non_land": 0,
+        "skipped_subhourly": 0,
     }
 
     # --------------------------------------------------
@@ -223,6 +226,9 @@ def add_station_plots(ax) -> dict[str, int]:
     reports, decode_stats = load_synop_reports()
 
     stats["decoded_reports"] = decode_stats["decoded"]
+    stats["decode_errors"] = decode_stats["decode_errors"]
+    stats["skipped_non_land"] = decode_stats["skipped_non_land"]
+    stats["skipped_subhourly"] = decode_stats["skipped_subhourly"]
 
     latest = latest_report_per_station(reports)
 
@@ -483,7 +489,8 @@ def add_station_plots(ax) -> dict[str, int]:
     LOGGER.info(
         "SYNOP: каталог=%s, декодировано=%s, последние=%s, "
         "с координатами=%s, отображено=%s, без координат=%s, "
-        "без ветра=%s",
+        "без ветра=%s, ошибок декодирования=%s, "
+        "пропущено морских=%s, пропущено внечасовых=%s",
         stats["catalog_stations"],
         stats["decoded_reports"],
         stats["latest_reports"],
@@ -491,6 +498,9 @@ def add_station_plots(ax) -> dict[str, int]:
         stats["plotted_stations"],
         stats["missing_coordinates"],
         stats["missing_wind"],
+        stats["decode_errors"],
+        stats["skipped_non_land"],
+        stats["skipped_subhourly"],
     )
 
     return stats
